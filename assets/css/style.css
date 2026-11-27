@@ -1,0 +1,150 @@
+/* UMN-Morris Responsible AI Lab: site styles */
+
+:root {
+  --maroon: #7a0019;
+  --gold: #ffcc33;
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --text: #1f1d1a;
+  --muted: #5d5850;
+  --line: #e4dfd6;
+  --link: #7a0019;
+  --tag-bg: #f4ece0;
+  --serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17151a;
+    --surface: #211e24;
+    --text: #ece8e1;
+    --muted: #b3ada4;
+    --line: #36313a;
+    --link: #ffb4c0;
+    --tag-bg: #2e2930;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.65 var(--sans);
+}
+
+.wrap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+a { color: var(--link); text-underline-offset: 2px; }
+a:hover { text-decoration-thickness: 2px; }
+
+.skip {
+  position: absolute;
+  left: -9999px;
+}
+.skip:focus { left: 12px; top: 12px; background: var(--surface); padding: 8px 12px; z-index: 10; }
+
+/* Header */
+.site-header {
+  background: var(--maroon);
+  color: #fff;
+  border-bottom: 4px solid var(--gold);
+}
+.site-header .wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+}
+.brand { color: #fff; text-decoration: none; display: flex; flex-direction: column; }
+.brand-name { font-family: var(--serif); font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+.brand-tagline { font-size: 0.9rem; opacity: 0.85; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.site-nav a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.95rem;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
+}
+.site-nav a:hover,
+.site-nav a[aria-current="page"] { border-bottom-color: var(--gold); }
+
+/* Main content */
+main.wrap { padding-top: 40px; padding-bottom: 56px; }
+
+h1, h2, h3 { font-family: var(--serif); line-height: 1.25; }
+h1 { font-size: 2.1rem; margin: 0 0 16px; }
+h2 { font-size: 1.5rem; margin: 44px 0 14px; }
+h3 { font-size: 1.15rem; margin: 0 0 6px; }
+
+.lead { font-size: 1.2rem; color: var(--text); max-width: 46em; }
+.muted { color: var(--muted); }
+
+/* Cards */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--maroon);
+  border-radius: 6px;
+  padding: 20px 22px;
+}
+.card p { margin: 6px 0 0; }
+.card .meta { font-size: 0.9rem; color: var(--muted); margin: 0 0 8px; }
+.card .links { margin-top: 12px; font-size: 0.95rem; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+
+.tag {
+  display: inline-block;
+  background: var(--tag-bg);
+  color: var(--muted);
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+/* News list */
+.news-list { list-style: none; padding: 0; margin: 0; }
+.news-list li { padding: 14px 0; border-bottom: 1px solid var(--line); }
+.news-list time { display: block; font-size: 0.88rem; color: var(--muted); }
+.news-list a { font-weight: 600; }
+
+.callout {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: 6px;
+  padding: 18px 22px;
+  margin-top: 36px;
+}
+.callout p { margin: 0; }
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 22px 0 32px;
+}
+.site-footer p { margin: 4px 0; }
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.7rem; }
+  main.wrap { padding-top: 28px; }
+}

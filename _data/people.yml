@@ -1,0 +1,28 @@
+# People shown on the People page, in this order.
+# To add someone, copy one block (from "- name:" down) and change the details.
+# Leave a field as "" to hide it. "group" is either: directors or students.
+
+- name: Mark Collier
+  group: directors
+  role: Co-director
+  title: ""        # TODO: your title, e.g. "Professor of ..."
+  focus: Responsible AI in education and scholarship
+  bio: >-
+    Mark studies responsible uses of AI in teaching, reading, and humanities research,
+    including AI tutors that show their reasoning and AI-assisted research in the history
+    of philosophy.
+  github: ""       # TODO: your GitHub username
+  website: ""      # TODO: personal or faculty page
+  email: ""        # TODO: optional
+
+- name: Wenkai Guan
+  group: directors
+  role: Co-director
+  title: Assistant Professor of Computer Science
+  focus: Sustainable AI
+  bio: >-
+    Wenkai studies the environmental sustainability of computing systems, including
+    energy-efficient chip design and machine learning for data center optimization.
+  github: ""       # TODO: Wenkai's GitHub username
+  website: https://morris.umn.edu/directory/wenkai-guan
+  email: ""

@@ -1,0 +1,34 @@
+# Site settings for the UMN-Morris Responsible AI Lab website.
+# After changing this file, push to GitHub; the site rebuilds in a minute or two.
+
+title: UMN-Morris Responsible AI Lab
+tagline: Sustainable and ethical AI in education
+description: >-
+  A research lab at the University of Minnesota Morris studying how to build and use
+  AI that is good for learners and for the planet.
+
+url: "https://umn-morris-rai.github.io"
+baseurl: ""
+
+github_org: umn-morris-rai
+# TODO: add a lab contact email (for example a shared address or a co-director's email)
+contact_email: ""
+
+# Menu at the top of every page, in order.
+nav:
+  - title: Home
+    url: /
+  - title: People
+    url: /people/
+  - title: Projects
+    url: /projects/
+  - title: News
+    url: /news/
+  - title: Get involved
+    url: /join/
+
+markdown: kramdown
+permalink: /news/:year/:month/:day/:title/
+
+exclude:
+  - README.md
