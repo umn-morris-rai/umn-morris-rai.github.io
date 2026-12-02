@@ -1,0 +1,8 @@
+{%- comment -%} Page title (H1) and lead sentence, with the gold line above. {%- endcomment -%}
+<div class="page-intro wrap">
+  <span class="gold-line" aria-hidden="true"></span>
+  <h1>{{ include.title | default: page.title }}</h1>
+  {%- if include.lead %}
+  <p class="lead">{{ include.lead }}</p>
+  {%- endif %}
+</div>

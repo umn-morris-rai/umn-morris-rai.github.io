@@ -1,34 +1,53 @@
 # Site settings for the UMN-Morris Responsible AI Lab website.
-# After changing this file, push to GitHub; the site rebuilds in a minute or two.
+# Changes to this file need a rebuild: GitHub Pages rebuilds automatically after a commit to main;
+# a local preview must be restarted (see README.md).
 
 title: UMN-Morris Responsible AI Lab
-tagline: Sustainable and ethical AI in education
+tagline: Sustainable and ethical AI in education and research
 description: >-
-  A research lab at the University of Minnesota Morris studying how to build and use
-  AI that is good for learners and for the planet.
+  The Responsible AI Lab brings together research on the environmental and cognitive impacts of
+  artificial intelligence. Drawing on computer science and philosophy, we investigate the
+  sustainability of AI infrastructure, the effects of AI on critical thinking and other learning
+  outcomes, and the responsible use of AI in scholarly inquiry.
+affiliation: University of Minnesota Morris
+lang: en-US
 
 url: "https://umn-morris-rai.github.io"
 baseurl: ""
 
 github_org: umn-morris-rai
-# TODO: add a lab contact email (for example a shared address or a co-director's email)
+
+# ---- Switches -------------------------------------------------------------
+# Student researchers appear only when this is true AND their own entry says publish: true.
+show_students: false
+# A lab contact address, once both co-directors agree on one. Left empty, nothing is shown.
 contact_email: ""
 
-# Menu at the top of every page, in order.
-nav:
-  - title: Home
-    url: /
-  - title: People
-    url: /people/
-  - title: Projects
-    url: /projects/
-  - title: News
-    url: /news/
-  - title: Get involved
-    url: /join/
+# Private preview only. Never set this to true here; the private preview turns it on.
+preview_mode: false
 
+# ---- Build ----------------------------------------------------------------
+# No theme: GitHub Pages otherwise adds its default theme's stylesheet, which this site does not use.
+theme: null
 markdown: kramdown
+kramdown:
+  input: GFM
+  smart_quotes: apos,apos,quot,quot
 permalink: /news/:year/:month/:day/:title/
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      section: News
 
 exclude:
   - README.md
+  - Gemfile
+  - Gemfile.lock
+  - bin/
+  - vendor/
+  - .bundle/
+  - _data/preview/

@@ -1,0 +1,25 @@
+# Main menu, in order. "url" must match each page's address.
+main:
+  - title: Home
+    url: /
+  - title: People
+    url: /people/
+  - title: Projects
+    url: /projects/
+  - title: News
+    url: /news/
+  - title: Get involved
+    url: /join/
+
+# Footer "Site links".
+footer:
+  - title: People
+    url: /people/
+  - title: Projects
+    url: /projects/
+  - title: News
+    url: /news/
+  - title: Get involved
+    url: /join/
+  - title: GitHub
+    url: https://github.com/umn-morris-rai

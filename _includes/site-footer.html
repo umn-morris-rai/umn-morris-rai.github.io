@@ -1,0 +1,29 @@
+<footer class="site-footer">
+  <div class="wrap footer-columns">
+    <div class="footer-lab">
+      <p class="footer-lab-name"><span class="nowrap">UMN-Morris</span> Responsible AI Lab</p>
+      <p class="footer-lab-text">A research lab at the {{ site.affiliation }}</p>
+    </div>
+    <section class="footer-contact" aria-labelledby="footer-contact-heading">
+      <h2 class="footer-heading" id="footer-contact-heading">Contact and accessibility</h2>
+      <p>Questions about the lab or its research?</p>
+      <p class="link-row"><a href="{{ '/people/' | relative_url }}">Find the co-directors on the People page</a></p>
+      {%- if site.contact_email != "" %}
+      <p class="link-row"><a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a></p>
+      {%- elsif site.preview_mode %}
+      {% include review-flag.html text=site.preview.flags.lab_email %}
+      {%- endif %}
+      <p>Having trouble using this site? Tell us what is not working and we will try to fix it.</p>
+      <p class="link-row"><a href="{{ '/accessibility/' | relative_url }}">How to report an accessibility problem</a></p>
+      {% include review-flag.html text=site.preview.flags.accessibility_route %}
+    </section>
+    <nav class="footer-nav" aria-label="Footer">
+      <h2 class="footer-heading">Site links</h2>
+      <ul>
+        {%- for item in site.data.navigation.footer %}
+        <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+  </div>
+</footer>

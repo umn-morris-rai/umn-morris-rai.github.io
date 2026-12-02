@@ -1,0 +1,30 @@
+---
+layout: default
+title: Projects
+permalink: /projects/
+description: Research projects of the UMN-Morris Responsible AI Lab, in its two research areas.
+---
+{% include page-intro.html lead="The lab's research is organized into two areas, each led by one of the co-directors." %}
+
+<div class="wrap jump-wrap">
+  {% include jump-links.html links=site.data.research %}
+</div>
+
+{%- for area in site.data.research %}
+{%- assign projects = area.projects | where: "publish", true -%}
+{%- if site.preview_mode and site.preview.projects[area.id] -%}
+  {%- assign projects = projects | concat: site.preview.projects[area.id] -%}
+{%- endif %}
+<section class="section area-section" aria-labelledby="{{ area.id }}">
+  <div class="wrap">
+    {% include area-header.html area=area %}
+    {%- if projects.size > 0 %}
+    <div class="project-list">
+      {%- for project in projects %}
+      {% include project-card.html project=project %}
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+</section>
+{%- endfor %}

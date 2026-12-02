@@ -1,0 +1,121 @@
+# Research areas and their projects (Projects page, homepage cards, People-page summaries).
+# Areas and projects appear on the site in the order listed here.
+#
+# Each research lead edits only their own area's projects. Keep the two-space indentation.
+# Project fields:
+#   publish: true | false          only published projects appear
+#   status: shown in the grey tag (for example "In development")
+#   question_label / question:     the central research question
+#   summary:                       one or two sentences, used on the People page
+#   description:                   one or more paragraphs; leave a blank line between paragraphs
+#   status_note:                   what is ongoing, and what (if anything) is established
+#   investigations:                optional list of { title, description }
+#   figures:                       optional list of { image, width, height, alt, caption }; image is a path
+#                                  without extension, with .webp and .jpg at 480 and 760 pixels wide
+#   figures_note:                  one line shown under the figures (source, illustrative content)
+#   links:                         optional list of { label, url, approved, note }; shown only when approved: true.
+#                                  note (optional) is a short explanation shown under the link.
+#                                  The first approved link is the project website (linked from the People page).
+#   outputs:                       optional list of { type, citation, url }; shown when present
+
+- id: education
+  title: Responsible AI in Education and Scholarship
+  lead: Mark Collier
+  description: Research on the impact of artificial intelligence on critical thinking and other learning outcomes, and on the responsible use of AI in scholarly inquiry.
+  projects:
+
+    - id: glass-box
+      publish: true
+      name: Glass Box AI Tutor
+      status: Active research
+      lead_text: Led by Mark Collier
+      question_label: Research question
+      question: Under what conditions does AI-assisted instruction strengthen or undermine critical thinking and other student learning outcomes?
+      summary: His Glass Box AI Tutor project develops a pedagogy-first approach to educational AI centered on student intellectual agency, instructor pedagogical governance, and empirical accountability. It investigates how AI-assisted instruction affects independent reasoning, critical thinking, and other student learning outcomes.
+      description: |
+        The Glass Box AI Tutor investigates how artificial intelligence can support learning while preserving students' responsibility for their own intellectual work.
+
+        The project takes a pedagogy-first approach to educational AI, emphasizing student intellectual agency, instructor pedagogical governance, and empirical accountability. Instructor-authored policies govern a structured tutoring process in which students develop their own responses, receive targeted feedback, and revise their reasoning.
+
+        The system is designed to make instructional interventions more inspectable and to support systematic investigation of their effects. Its broader research objective is to examine how different forms of AI-assisted instruction affect independent reasoning, critical thinking, and other student learning outcomes.
+
+        The project does not presuppose that AI assistance necessarily improves learning.
+      status_note: A functioning educational AI research prototype has been developed. Its educational effectiveness remains an empirical research question.
+      # The first approved link is the project website; the project's name on the People page links to it.
+      links:
+        - label: Explore the Glass Box AI Tutor
+          url: https://mdcollier.github.io/glass-box-tutor-site/
+          approved: true
+        - label: Watch the tutor demonstration
+          url: https://mdcollier.github.io/glass-box-tutor-site/demo.html
+          note: Approximately five minutes. Captioned recording of the application using synthetic student responses and prepared feedback.
+          approved: true
+
+    - id: reading-desk
+      publish: true
+      name: Modern Philosophy Reading Desk
+      status: In development
+      lead_text: Led by Mark Collier
+      question_label: Research question
+      question: How can AI support philosophical reading and interpretation while preserving textual accuracy, interpretive accountability, and independent judgment?
+      summary: The Modern Philosophy Reading Desk investigates the use of artificial intelligence in philosophical reading and interpretation, with particular attention to textual accuracy, interpretive reliability, critical thinking, and independent philosophical inquiry. The project extends the methodological foundations of HumeBot across six modern philosophers.
+      description: |
+        The Modern Philosophy Reading Desk investigates how artificial intelligence can be incorporated into philosophical education while respecting the epistemic norms of philosophical inquiry. Focusing on primary texts by Hobbes, Locke, Berkeley, Hutcheson, Hume, and Mill, the project explores how AI can assist readers in reconstructing arguments, clarifying conceptual distinctions, examining competing interpretations, and developing their own philosophical questions and judgments.
+
+        Its approach to responsible AI is organized around four principles: student agency, transparency and accountability, contestability, and intellectual ownership. The environment begins with primary texts rather than a chatbot; AI-generated explanations are grounded in evidence that readers can examine and remain open to criticism and disagreement; and students develop questions, arguments, and judgments of their own.
+
+        A central methodological concern is the distinction between textual accuracy and interpretive reliability: an AI-generated explanation may cite genuine passages without adequately representing an author's arguments or position. The project therefore treats verifying textual evidence, evaluating philosophical interpretations, and establishing educational benefits as separate questions. Whether AI-assisted reading contributes to philosophical understanding, critical thinking, and independent inquiry remains an open research question.
+      status_note: "The Reading Desk's reading and teaching environment has been implemented and tested as software using a demonstration course. Mark Collier plans to introduce the Modern Philosophy Reading Desk in Spring 2027 at the University of Minnesota Morris, in Philosophy 3151: History of Modern Philosophy. Research continues on AI-generated philosophical explanations and the educational role of the integrated environment. Classroom deployment and AI answering remain subject to the necessary institutional approvals and scholarly qualification. No philosopher-specific answering system has yet been qualified and authorized for classroom use, and the environment's educational effectiveness has not yet been studied."
+      # Screenshots from the project website (publication-approved; handoff of 1 December 2026).
+      # image: path without extension; .webp and .jpg exist at 480 and 760 pixels wide.
+      figures:
+        - image: /assets/images/reading-desk/rd-explanation-evidence
+          width: 760
+          height: 591
+          alt: "The Reading Desk showing a recorded HumeBot answer to a question about Hume's claim that we have no idea of power. The answer is divided into numbered sentences, each with paragraph citations; beside it, the cited passage from section VII of Hume's Enquiry is shown with the cited words highlighted."
+          caption: "A recorded HumeBot explanation beside its textual evidence: each sentence's citations can be compared with Hume's text. A recorded research example, not a live response."
+        - image: /assets/images/reading-desk/rd-reader-note
+          width: 760
+          height: 428
+          alt: "The Reading Desk's reader showing a passage of Hume's Enquiry with a phrase highlighted, and a side panel with the reader's private note: “If Hume denies that we have an idea of power, how can he define a cause?”"
+          caption: "Reading first: a private note on a passage of Hume's *Enquiry concerning Human Understanding*."
+      figures_note: Screenshots of the development application, from the project website. They show an illustrative demonstration course and illustrative student contributions.
+      links:
+        - label: Explore the Modern Philosophy Reading Desk
+          url: https://mdcollier.github.io/humebot-site/
+          approved: true
+        - label: Watch the Reading Desk demonstration
+          url: https://mdcollier.github.io/humebot-site/demo.html#reading-desk-film
+          note: Recorded, captioned film, 4 minutes 44 seconds. The demonstration uses an illustrative course and student contributions. The HumeBot explanation is a recorded research example rather than a live response.
+          approved: true
+
+    - id: historical-libraries
+      publish: true
+      name: Historical Libraries
+      status: Active research
+      lead_text: Led by Mark Collier
+      question_label: Research question
+      question: How can AI-assisted computational methods support historical discovery while maintaining evidential rigor and scholarly accountability?
+      summary: Historical Libraries investigates the intellectual environments of historical thinkers, including David Hume and the American Founders, through computational exploration of historical book collections. The project pursues substantive discoveries in intellectual history while developing and evaluating AI-assisted methods of philosophical and historical scholarship.
+      description: |
+        Historical Libraries investigates the intellectual worlds of historical thinkers through historical book collections. Its two investigations concern David Hume and the Jesuit college at La Flèche, and the libraries and intellectual formation of the American Founders.
+
+        Combining historical scholarship, computational methods, and AI-directed inquiry, the project seeks to discover overlooked philosophical relationships while developing and evaluating methods of AI-assisted scholarly discovery.
+
+        A central distinction is between establishing that intellectual resources were potentially available to a historical thinker and demonstrating that those resources actually influenced that thinker's ideas. The project emphasizes source verification, historical provenance, interpretive uncertainty, and the difference between computational discovery and warranted scholarly conclusions.
+      status_note: Active research and methodological development. The Hume and La Flèche investigation is ongoing, while Libraries of the Founders is in preparation. Computational discoveries are evaluated against historical evidence before being treated as scholarly conclusions.
+      investigations:
+        - title: Hume and La Flèche
+          description: David Hume's intellectual environment during his French residence, including the historical library collections, philosophical and theological texts, and other intellectual resources potentially available to him. The investigation seeks to reconstruct aspects of this environment and to identify historically meaningful avenues for further scholarship.
+        - title: Libraries of the Founders
+          description: Historical libraries, the Scottish Enlightenment, and the intellectual formation of the American Founders. The investigation examines historical collections and the intellectual resources potentially available to the Founders, with particular attention to possible relationships between Scottish Enlightenment thought and American political and philosophical ideas.
+      links:
+        - label: Explore Historical Libraries
+          url: https://mdcollier.github.io/historical-libraries/
+          approved: true
+
+- id: sustainable
+  title: Sustainable AI
+  lead: Wenkai Guan
+  description: Research on the environmental impact of artificial intelligence, energy-efficient computing, and the sustainable operation of AI infrastructure.
+  projects: []

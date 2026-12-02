@@ -1,0 +1,21 @@
+{%- comment -%}
+  Contact card on Get involved. Parameter: person, an entry from _data/people.yml.
+  Shows the person's email address once one is set in people.yml; until then it links to their
+  University directory profile, which lists their contact details.
+{%- endcomment -%}
+{%- assign person = include.person -%}
+{%- assign email = person.email -%}
+{%- if site.preview_mode and email == nil -%}{%- assign email = site.preview.people[person.id].email -%}{%- endif -%}
+<article class="card contact-card" aria-labelledby="contact-{{ person.id }}">
+  <h3 class="contact-name" id="contact-{{ person.id }}">{{ person.name }}</h3>
+  <p class="meta-line">{{ person.role }}</p>
+  <ul class="link-rows">
+    {%- if email and email != "" %}
+    <li><a href="mailto:{{ email }}">{{ email }}</a></li>
+    {%- endif %}
+    {%- for link in person.links %}{% if link.url and link.url != "" %}
+    <li><a href="{{ link.url }}">{{ link.label }}<span class="visually-hidden">: {{ person.name }}</span></a></li>
+    {%- endif %}{% endfor %}
+  </ul>
+  {%- unless email and email != "" %}{% include review-flag.html text=site.preview.flags.email %}{% endunless %}
+</article>

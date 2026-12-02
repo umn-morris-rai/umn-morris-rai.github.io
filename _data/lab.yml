@@ -1,0 +1,22 @@
+# Lab-wide wording used on the homepage.
+# The mission and subtitle are approved wording: change them only when both co-directors agree.
+
+mission: >-
+  The Responsible AI Lab brings together research on the environmental and cognitive impacts of
+  artificial intelligence. Drawing on computer science and philosophy, we investigate the
+  sustainability of AI infrastructure, the effects of AI on critical thinking and other learning
+  outcomes, and the responsible use of AI in scholarly inquiry.
+
+# "At Morris, and across the University" (homepage). Markdown: [link text](address).
+at_morris_heading: At Morris, and across the University
+at_morris: >-
+  More than 60% of the electricity used on the Morris campus is produced on-site, mainly by wind
+  turbines with some solar panels, which makes Morris a natural home for research on sustainable
+  AI. Co-director Mark Collier is a core member of the [University of Minnesota AI
+  Hub](https://ai.umn.edu/).
+
+students_callout:
+  title: "Students: interested in AI research?"
+  text: Students from any major are welcome.
+  link_text: Find out how to get involved
+  link: /join/

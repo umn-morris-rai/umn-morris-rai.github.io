@@ -1,0 +1,55 @@
+---
+layout: default
+title: Home
+---
+{%- assign lab = site.data.lab -%}
+<div class="hero wrap">
+  <span class="gold-line" aria-hidden="true"></span>
+  <div class="hero-columns">
+    <h1>{{ site.tagline }}</h1>
+    <p class="hero-mission">{{ lab.mission }}</p>
+  </div>
+</div>
+
+<section class="section" aria-labelledby="research-areas">
+  <div class="wrap">
+    <h2 id="research-areas">Research areas</h2>
+    <div class="card-grid">
+      {%- for area in site.data.research %}
+      {% include research-card.html id=area.id title=area.title lead=area.lead text=area.description %}
+      {%- endfor %}
+    </div>
+    {% include emphasis-link.html url="/projects/" text="See our projects" %}
+  </div>
+</section>
+
+<section class="section band" aria-labelledby="at-morris">
+  <div class="wrap">
+    <h2 id="at-morris">{{ lab.at_morris_heading }}</h2>
+    <div class="text-column">{{ lab.at_morris | markdownify }}</div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="news">
+  <div class="wrap">
+    <h2 id="news">News</h2>
+    <ul class="news-list news-list-compact">
+      {%- for post in site.posts limit: 3 %}
+      <li class="news-entry">
+        <p class="news-date"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
+        <a class="news-headline" href="{{ post.url | relative_url }}">{{ post.title }}</a>
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="section section-callout" aria-labelledby="students-callout">
+  <div class="wrap">
+    <div class="callout">
+      <h2 class="callout-title" id="students-callout">{{ lab.students_callout.title }}</h2>
+      <p>{{ lab.students_callout.text }}</p>
+      {% include emphasis-link.html url=lab.students_callout.link text=lab.students_callout.link_text %}
+    </div>
+  </div>
+</section>

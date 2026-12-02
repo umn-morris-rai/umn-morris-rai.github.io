@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<article class="article" aria-labelledby="article-title">
+  <div class="article-header wrap">
+    <a class="back-link" href="{{ '/news/' | relative_url }}">{% include icon.html name="chevron-left" %}<span>All news</span></a>
+    <h1 id="article-title">{{ page.title | replace: "UMN-Morris", '<span class="nowrap">UMN-Morris</span>' }}</h1>
+    {% include news-meta.html post=page %}
+  </div>
+  <div class="article-body wrap">
+    <div class="prose text-column">
+{{ content }}
+    </div>
+    <div class="article-footer text-column">
+      <a class="back-link" href="{{ '/news/' | relative_url }}">{% include icon.html name="chevron-left" %}<span>All news</span></a>
+    </div>
+  </div>
+</article>

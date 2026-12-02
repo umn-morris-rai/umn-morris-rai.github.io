@@ -1,0 +1,16 @@
+{%- assign current = page.section | default: page.title -%}
+<header class="site-header">
+  <div class="site-identity wrap">
+    <p class="site-affiliation">{{ site.affiliation }}</p>
+    <a class="site-name" href="{{ '/' | relative_url }}"><span class="nowrap">UMN-Morris</span> Responsible AI Lab</a>
+  </div>
+  <nav class="site-nav" aria-label="Main">
+    <div class="wrap site-nav-inner">
+      <ul class="menu-list" id="main-menu">
+        {%- for item in site.data.navigation.main %}
+        <li><a class="nav-link" href="{{ item.url | relative_url }}"{% if current == item.title %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </nav>
+</header>

@@ -1,0 +1,1 @@
+<p class="news-meta">{% if include.post.category %}<span class="news-category">{{ include.post.category }}</span><span class="news-sep" aria-hidden="true"> · </span>{% endif %}<time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: "%B %-d, %Y" }}</time></p>

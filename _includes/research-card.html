@@ -1,0 +1,9 @@
+{%- comment -%}
+  One research area, as a card. Parameters: title, lead (a name), text.
+  The same component is used for both areas, so they always have equal prominence.
+{%- endcomment -%}
+<article class="card research-card" aria-labelledby="{{ include.id }}">
+  <h3 id="{{ include.id }}">{{ include.title }}</h3>
+  <p class="meta-line">Led by {{ include.lead }}</p>
+  <p>{{ include.text }}</p>
+</article>

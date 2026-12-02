@@ -1,28 +1,50 @@
-# People shown on the People page, in this order.
-# To add someone, copy one block (from "- name:" down) and change the details.
-# Leave a field as "" to hide it. "group" is either: directors or students.
+# People shown on the People page.
+#
+# Each co-director edits only their own entry. Keep the two-space indentation.
+# - publish: true shows the entry; false hides it.
+# - group: co-director | student | collaborator
+#   (students and collaborators appear only when show_students is true in _config.yml)
+# - Leave out any field you do not want shown. Never type "TBD" or a placeholder.
+# - program: project ids from _data/research.yml; their People-page summaries come from there.
 
-- name: Mark Collier
-  group: directors
-  role: Co-director
-  title: ""        # TODO: your title, e.g. "Professor of ..."
-  focus: Responsible AI in education and scholarship
-  bio: >-
-    Mark studies responsible uses of AI in teaching, reading, and humanities research,
-    including AI tutors that show their reasoning and AI-assisted research in the history
-    of philosophy.
-  github: ""       # TODO: your GitHub username
-  website: ""      # TODO: personal or faculty page
-  email: ""        # TODO: optional
+- id: collier
+  publish: true
+  group: co-director
+  name: Mark Collier
+  title: Professor of Philosophy
+  role: Co-director · Responsible AI in Education and Scholarship
+  interests:
+    - The impact of artificial intelligence on critical thinking and other student learning outcomes
+    - AI-assisted scholarship in the history of philosophy
+    - David Hume and early modern philosophy
+  bio: |
+    Mark Collier is Professor of Philosophy at the University of Minnesota Morris, with a Ph.D. in Cognitive Science and Philosophy. His current research examines the impact of artificial intelligence on critical thinking and other learning outcomes, as well as the methodological challenges and opportunities of AI-assisted scholarship.
+  program_intro: "His research centers on three projects:"
+  program: [glass-box, reading-desk, historical-libraries]
+  closing: |
+    Across these projects, Collier investigates how artificial intelligence can contribute to education and scholarship while preserving independent judgment, intellectual rigor, and accountability to evidence.
+  links:
+    - label: Morris directory profile
+      url: https://morris.umn.edu/directory/mark-collier
 
-- name: Wenkai Guan
-  group: directors
-  role: Co-director
+# Wenkai Guan: verified facts only (from the Morris directory). His research interests and
+# biography will be added here once he has approved or written them.
+- id: guan
+  publish: true
+  group: co-director
+  name: Wenkai Guan
   title: Assistant Professor of Computer Science
-  focus: Sustainable AI
-  bio: >-
-    Wenkai studies the environmental sustainability of computing systems, including
-    energy-efficient chip design and machine learning for data center optimization.
-  github: ""       # TODO: Wenkai's GitHub username
-  website: https://morris.umn.edu/directory/wenkai-guan
-  email: ""
+  role: Co-director · Sustainable AI
+  links:
+    - label: Morris directory profile
+      url: https://morris.umn.edu/directory/wenkai-guan
+
+# Student researchers and collaborators: copy this pattern, remove the leading "# ",
+# and set publish: true only with the person's agreement.
+# - id: student-id
+#   publish: false
+#   group: student
+#   name: Student name
+#   role: Undergraduate researcher
+#   program_text: Major, class year
+#   description: One or two sentences about the person's contribution.

@@ -1,0 +1,51 @@
+---
+layout: default
+title: People
+permalink: /people/
+description: The co-directors of the UMN-Morris Responsible AI Lab.
+---
+{%- assign directors = site.data.people | where: "group", "co-director" | where: "publish", true -%}
+{% include page-intro.html lead="The lab is led by two co-directors, one for each of its research areas." %}
+
+<div class="wrap jump-wrap phone-only">
+  <nav class="jump-links stacked" aria-label="On this page">
+    <p class="jump-links-label" aria-hidden="true">On this page</p>
+    <ul>
+      {%- for person in directors %}
+      <li><a class="jump-link" href="#{{ person.id }}"><span>{{ person.name }}</span>{% include icon.html name="chevron-down" %}</a></li>
+      {%- endfor %}
+    </ul>
+  </nav>
+</div>
+
+<section class="section" aria-labelledby="co-directors">
+  <div class="wrap">
+    <h2 id="co-directors">Co-directors</h2>
+    <div class="profile-grid">
+      {%- for person in directors %}
+      {% include faculty-profile.html person=person %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- if site.show_students %}
+{%- assign others = site.data.people | where: "publish", true | where_exp: "p", "p.group != 'co-director'" -%}
+{%- if others.size > 0 %}
+<section class="section band" aria-labelledby="students">
+  <div class="wrap">
+    <h2 id="students">Student researchers and collaborators</h2>
+    <div class="card-grid">
+      {%- for person in others %}
+      <article class="card student-profile" aria-labelledby="{{ person.id }}-name">
+        <h3 id="{{ person.id }}-name">{{ person.name }}</h3>
+        {%- if person.role %}<p class="profile-title">{{ person.role }}</p>{% endif %}
+        {%- if person.program_text %}<p class="meta-line">{{ person.program_text }}</p>{% endif %}
+        {%- if person.description %}<p>{{ person.description }}</p>{% endif %}
+      </article>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+{%- endif %}

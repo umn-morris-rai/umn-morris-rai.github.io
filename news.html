@@ -1,0 +1,23 @@
+---
+layout: default
+title: News
+permalink: /news/
+description: Announcements and updates from the UMN-Morris Responsible AI Lab.
+---
+{% include page-intro.html lead="Announcements and updates from the lab." %}
+
+<div class="section section-last">
+  <div class="wrap">
+    <ul class="news-list">
+      {%- for post in site.posts %}
+      <li class="news-entry">
+        {% include news-meta.html post=post %}
+        <h2 class="news-title"><a class="news-headline" href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+        {%- if post.summary %}
+        <p>{{ post.summary }}</p>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </div>
+</div>

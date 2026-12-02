@@ -1,0 +1,72 @@
+{%- comment -%}
+  Faculty profile (Figma: Faculty Profile R3.1). Parameter: person, an entry from _data/people.yml.
+  Optional parts appear only when the data has a value; nothing is shown for missing values.
+  In the private preview, proposed wording from the preview settings fills empty fields and
+  carries a review flag.
+{%- endcomment -%}
+{%- assign person = include.person -%}
+{%- assign proposed = nil -%}
+{%- if site.preview_mode -%}{%- assign proposed = site.preview.people[person.id] -%}{%- endif -%}
+{%- assign interests = person.interests | default: proposed.interests -%}
+{%- assign bio = person.bio | default: proposed.bio -%}
+{%- assign email = person.email | default: proposed.email -%}
+<article class="card profile" id="{{ person.id }}" aria-labelledby="{{ person.id }}-name" tabindex="-1">
+  <div class="profile-identity">
+    <h3 id="{{ person.id }}-name">{{ person.name }}</h3>
+    {%- if person.title %}
+    <p class="profile-title">{{ person.title }}</p>
+    {%- endif %}
+    {%- if person.role %}
+    <p class="meta-line">{{ person.role }}</p>
+    {%- endif %}
+  </div>
+  {%- if interests and interests.size > 0 %}
+  <div class="profile-interests">
+    <p class="label" id="{{ person.id }}-interests">Research interests</p>
+    <ul aria-labelledby="{{ person.id }}-interests">
+      {%- for interest in interests %}
+      <li>{{ interest }}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endif %}
+  {%- if bio %}
+  <div class="prose">{{ bio | markdownify }}</div>
+  {%- endif %}
+  {%- if person.program and person.program.size > 0 %}
+  <div class="profile-program">
+    {%- if person.program_intro %}
+    <p>{{ person.program_intro }}</p>
+    {%- endif %}
+    {%- for project_id in person.program %}
+      {%- for area in site.data.research %}
+        {%- assign project = area.projects | where: "id", project_id | first -%}
+        {%- if project and project.publish %}
+    {%- assign site_link = project.links | where: "approved", true | first %}
+    <div class="ruled-item">
+      <h4>{% if site_link and site_link.url and site_link.url != "" %}<a href="{{ site_link.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h4>
+      <p>{{ project.summary }}</p>
+    </div>
+        {%- endif -%}
+      {%- endfor %}
+    {%- endfor %}
+  </div>
+  {%- endif %}
+  {%- if person.closing %}
+  <div class="prose">{{ person.closing | markdownify }}</div>
+  {%- endif %}
+  {%- if person.links or email %}
+  <ul class="link-rows">
+    {%- for link in person.links %}{% if link.url and link.url != "" %}
+    <li><a href="{{ link.url }}">{{ link.label }}</a></li>
+    {%- endif %}{% endfor %}
+    {%- if email and email != "" %}
+    <li><a href="mailto:{{ email }}">{{ email }}</a></li>
+    {%- endif %}
+  </ul>
+  {%- endif %}
+  {%- if site.preview_mode %}
+  {%- unless email and email != "" %}{% include review-flag.html text=site.preview.flags.email %}{% endunless %}
+  {% include review-flag.html text=proposed.flag %}
+  {%- endif %}
+</article>

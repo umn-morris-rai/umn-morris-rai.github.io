@@ -1,0 +1,7 @@
+{%- comment -%}
+  Dashed note marking provisional content. Shown only in the private preview (preview_mode),
+  never in the public build.
+{%- endcomment -%}
+{%- if site.preview_mode and include.text -%}
+<p class="review-flag">{{ include.text }}</p>
+{%- endif -%}

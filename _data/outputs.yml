@@ -1,0 +1,11 @@
+# Research outputs: publications, reports, presentations, datasets, software.
+# Each output appears on its project's card on the Projects page, once publish is true.
+# Empty for now. To add one, remove "[]" below and copy this pattern (keep the indentation):
+#
+# - project: glass-box          # the project's id in _data/research.yml
+#   publish: true
+#   type: Publication           # Publication, Report, Presentation, Dataset or Software
+#   citation: "Author, A. (2027). Title of the article. Journal Name, 12(3), 45-67."
+#   url: https://doi.org/...    # optional; leave out if there is no link
+
+[]

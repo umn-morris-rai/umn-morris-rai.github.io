@@ -1,12 +1,8 @@
 ---
-layout: default
 title: Introducing the UMN-Morris Responsible AI Lab
-section: News
+category: Lab announcement
+summary: Wenkai Guan (Computer Science) and Mark Collier have launched the UMN-Morris Responsible AI Lab, a research lab focused on sustainable and ethical AI in education.
 ---
-
-<p class="muted">{{ page.date | date: "%B %-d, %Y" }}</p>
-
-# {{ page.title }}
 
 Wenkai Guan (Computer Science) and Mark Collier have launched the UMN-Morris Responsible AI Lab, a research lab focused on sustainable and ethical AI in education.
 

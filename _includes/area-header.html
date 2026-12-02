@@ -1,0 +1,8 @@
+{%- comment -%} Research area header (Figma: Research Area Header). Parameter: area. {%- endcomment -%}
+<div class="area-header">
+  <span class="gold-line gold-line-short" aria-hidden="true"></span>
+  <p class="eyebrow">Research area</p>
+  <h2 id="{{ include.area.id }}" tabindex="-1">{{ include.area.title }}</h2>
+  <p class="meta-line">Led by {{ include.area.lead }}</p>
+  <p class="area-description">{{ include.area.description }}</p>
+</div>

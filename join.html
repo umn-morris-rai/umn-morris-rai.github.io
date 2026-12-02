@@ -1,0 +1,49 @@
+---
+layout: default
+title: Get involved
+permalink: /join/
+description: How students and colleagues can get involved in the UMN-Morris Responsible AI Lab.
+---
+{%- assign gi = site.data.get_involved -%}
+{%- assign directors = site.data.people | where: "group", "co-director" | where: "publish", true -%}
+{% include page-intro.html lead=gi.lead %}
+{%- if site.preview_mode %}
+<div class="wrap flag-wrap">{% include review-flag.html text=site.preview.flags.get_involved %}</div>
+{%- endif %}
+
+<section class="section" aria-labelledby="questions">
+  <div class="wrap">
+    <h2 id="questions">{{ gi.questions_heading }}</h2>
+    <div class="card-grid">
+      {%- for q in gi.questions %}
+      {%- assign area = site.data.research | where: "id", q.area | first -%}
+      {%- assign card_id = q.area | append: "-questions" %}
+      {% include research-card.html id=card_id title=area.title lead=area.lead text=q.text %}
+      {%- endfor %}
+    </div>
+    <p class="text-column">{{ gi.kinds_of_work }}</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="get-in-touch">
+  <div class="wrap">
+    <h2 id="get-in-touch">{{ gi.contact_heading }}</h2>
+    <ol class="steps text-column">
+      {%- for step in gi.steps %}
+      <li><span>{{ step | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span></li>
+      {%- endfor %}
+    </ol>
+    <div class="card-grid">
+      {%- for person in directors %}
+      {% include contact-card.html person=person %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section band" aria-labelledby="collaborators">
+  <div class="wrap">
+    <h2 id="collaborators">{{ gi.collaborators_heading }}</h2>
+    <p class="text-column">{{ gi.collaborators }}</p>
+  </div>
+</section>

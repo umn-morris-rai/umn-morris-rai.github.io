@@ -1,0 +1,37 @@
+# Wording for the Get involved page (/join/). Shared content: change only when both co-directors agree.
+# Text may use Markdown links: [link text](/projects/)
+
+lead: >-
+  The lab's research draws on computer science and philosophy. Students from any major who are
+  interested in its questions are welcome to get in touch.
+
+questions_heading: Questions you could explore
+questions:
+  - area: education
+    text: >-
+      Questions about how AI affects reasoning, writing, and learning, and about how AI-generated
+      claims and interpretations can be checked against primary sources.
+  - area: sustainable
+    text: >-
+      Questions about the environmental footprint of AI: how much energy and water AI systems use,
+      and how computing infrastructure could be designed and operated more sustainably.
+kinds_of_work: >-
+  Depending on the project, students might help review research literature, design and carry out
+  studies, analyze data, or check AI-generated material against textual and historical sources.
+
+contact_heading: How to get in touch
+steps:
+  - Read about the research areas and projects on the [Projects page](/projects/).
+  - >-
+    Write to the co-director whose research interests you. Include a few sentences about your
+    interests, your major and year, and any relevant courses. No previous research experience is
+    expected.
+  - >-
+    The co-director will discuss with you whether and how you could take part. Involvement is
+    arranged individually; there is no formal application process at present.
+
+collaborators_heading: Faculty and collaborators
+collaborators: >-
+  We welcome conversations with colleagues at Morris, across the University of Minnesota, and
+  beyond who share an interest in the environmental and cognitive impacts of AI. Please contact
+  either co-director.
