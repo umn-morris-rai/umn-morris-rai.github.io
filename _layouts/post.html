@@ -6,6 +6,9 @@ layout: default
     <a class="back-link" href="{{ '/news/' | relative_url }}">{% include icon.html name="chevron-left" %}<span>All news</span></a>
     <h1 id="article-title">{{ page.title | replace: "UMN-Morris", '<span class="nowrap">UMN-Morris</span>' }}</h1>
     {% include news-meta.html post=page %}
+    {%- if site.preview_mode and page.published == false %}
+    {% include review-flag.html text=site.preview.flags.draft_post %}
+    {%- endif %}
   </div>
   <div class="article-body wrap">
     <div class="prose text-column">

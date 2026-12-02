@@ -1,44 +1,31 @@
 {%- comment -%}
-  Project card (Figma: Project Card R3.1). Parameter: project, an entry from _data/research.yml.
-  Wide layout from 960px: name, lead and research question on the left, description on the right.
-  Links appear only when approved: true and a url is set; an optional note appears under a link
-  and is announced with it (aria-describedby). Optional figures (screenshots) follow the description:
-  responsive WebP with JPEG fallback, lazy-loaded, with captions and a shared note. Outputs appear only when published
-  outputs in _data/outputs.yml point to this project.
+  Project card on the Projects page. Parameter: project, an entry from _data/research.yml.
+  Document order (and the phone layout): name; lead and status; research question; project links;
+  figures; description (its opening sentence set larger), status note, investigations, outputs.
+  From 960px the links and figures form a right-hand column that runs beside the description, so
+  neither column's length opens gaps in the other.
 {%- endcomment -%}
 {%- assign project = include.project -%}
 {%- assign outputs = site.data.outputs | where: "project", project.id | where: "publish", true -%}
-<article class="card project-card" id="{{ project.id }}" aria-labelledby="{{ project.id }}-name">
-  <div class="project-identity">
-    {%- if project.status %}
-    <p class="tag"><span class="visually-hidden">Status: </span>{{ project.status }}</p>
-    {%- endif %}
+{%- assign paras = project.description | strip | split: "
+
+" -%}
+<article class="card project-card" id="{{ project.id }}" aria-labelledby="{{ project.id }}-name" tabindex="-1">
+  <div class="project-head">
     <h3 id="{{ project.id }}-name">{{ project.name }}</h3>
-    {%- if project.lead_text %}
-    <p class="meta-line">{{ project.lead_text }}</p>
-    {%- endif %}
+    <p class="project-meta">{% if project.lead_text %}{{ project.lead_text }}{% endif %}{% if project.lead_text and project.status %}<span class="meta-sep" aria-hidden="true"> · </span>{% endif %}{% include status-label.html status=project.status %}</p>
     {%- if project.question %}
-    <div class="project-question">
-      <p class="label">{{ project.question_label | default: "Research question" }}</p>
-      {%- if project.question_is_quote %}
-      <blockquote{% if project.question_source %} cite="{{ project.question_source }}"{% endif %}><p>“{{ project.question }}”</p></blockquote>
-      {%- else %}
-      <p class="question">{{ project.question }}</p>
-      {%- endif %}
-    </div>
+    {% include question.html project=project %}
     {%- endif %}
   </div>
-  <div class="project-body">
-    <div class="prose">{{ project.description | markdownify }}</div>
+  <div class="project-aside">
+    {% include resource-links.html project=project %}
     {%- if project.figures and project.figures.size > 0 %}
     <div class="project-figures">
       {%- for fig in project.figures %}
       <figure>
-        <picture>
-          <source type="image/webp" srcset="{{ fig.image | relative_url }}-480.webp 480w, {{ fig.image | relative_url }}-760.webp 760w" sizes="(min-width: 60em) 360px, calc(100vw - 86px)">
-          <img src="{{ fig.image | relative_url }}-760.jpg" srcset="{{ fig.image | relative_url }}-480.jpg 480w, {{ fig.image | relative_url }}-760.jpg 760w" sizes="(min-width: 60em) 360px, calc(100vw - 86px)" width="{{ fig.width }}" height="{{ fig.height }}" alt="{{ fig.alt | escape }}" loading="lazy" decoding="async">
-        </picture>
-        <figcaption>{{ fig.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>
+        {% include picture.html image=fig.image width=fig.width height=fig.height alt=fig.alt sizes="(min-width: 60em) 360px, calc(100vw - 86px)" %}
+        <figcaption>{{ fig.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}{% if fig.credit %} <span class="credit">{{ fig.credit | markdownify | remove: "<p>" | remove: "</p>" | strip }}</span>{% endif %}{% if fig.large %} <a class="larger-link" href="{{ fig.large | relative_url }}">View larger image<span class="visually-hidden">: {{ fig.label }}, {{ fig.large_width }} by {{ fig.large_height }} pixels</span></a>{% endif %}</figcaption>
       </figure>
       {%- endfor %}
       {%- if project.figures_note %}
@@ -46,34 +33,40 @@
       {%- endif %}
     </div>
     {%- endif %}
+  </div>
+  <div class="project-body">
+    {%- for para in paras %}
+    {%- if forloop.first %}
+    {%- assign sentences = para | split: ". " -%}
+    {%- if sentences.size > 1 %}
+    {%- assign opening = sentences.first | append: "." -%}
+    {%- assign rest = para | remove_first: sentences.first | remove_first: ". " %}
+    <p class="project-lede">{{ opening | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+    {{ rest | markdownify }}
+    {%- else %}
+    <p class="project-lede">{{ para | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+    {%- endif %}
+    {%- else %}
+    {{ para | markdownify }}
+    {%- endif %}
+    {%- endfor %}
     {%- if project.status_note %}
-    <p class="status-note">{{ project.status_note }}</p>
+    <p class="status-note"><span class="status-note-label">Status.</span> {{ project.status_note }}</p>
     {%- endif %}
     {%- if project.investigations and project.investigations.size > 0 %}
     <div class="investigations">
-      <p class="label">Investigations</p>
+      <h4 class="label">Investigations</h4>
       {%- for inv in project.investigations %}
       <div class="ruled-item">
-        <h4>{{ inv.title }}</h4>
+        <h5>{{ inv.title }}</h5>
         <p>{{ inv.description }}</p>
       </div>
       {%- endfor %}
     </div>
     {%- endif %}
-    {%- assign shown_links = project.links | where: "approved", true -%}
-    {%- if shown_links and shown_links.size > 0 %}
-    <ul class="link-rows">
-      {%- for link in shown_links %}{% if link.url and link.url != "" %}
-      <li><a class="emphasis-link" href="{{ link.url }}"{% if link.note %} aria-describedby="{{ project.id }}-link-{{ forloop.index }}-note"{% endif %}><span>{{ link.label }}{% unless link.label contains project.name %}<span class="visually-hidden">: {{ project.name }}</span>{% endunless %}</span>{% include icon.html name="chevron-right" %}</a>
-        {%- if link.note %}
-        <p class="meta-line" id="{{ project.id }}-link-{{ forloop.index }}-note">{{ link.note }}</p>
-        {%- endif %}</li>
-      {%- endif %}{% endfor %}
-    </ul>
-    {%- endif %}
     {%- if outputs.size > 0 %}
     <div class="outputs">
-      <p class="label">Research outputs</p>
+      <h4 class="label">Research outputs</h4>
       <ul>
         {%- for output in outputs %}
         <li><span class="output-type">{{ output.type }}.</span> {% if output.url and output.url != "" %}<a href="{{ output.url }}">{{ output.citation }}</a>{% else %}{{ output.citation }}{% endif %}</li>

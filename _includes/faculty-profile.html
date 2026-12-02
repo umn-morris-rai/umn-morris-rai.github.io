@@ -1,5 +1,9 @@
 {%- comment -%}
-  Faculty profile (Figma: Faculty Profile R3.1). Parameter: person, an entry from _data/people.yml.
+  Faculty profile on the People page. Parameter: person, an entry from _data/people.yml.
+  Identity column: photograph (only if photo is set and authorized), name, title, role, research area
+  (with its description), contact links. Detail column, when the person has any: research interests,
+  biography, projects (name, linked to the project's own website, and a short description), closing paragraph.
+  Without detail, the profile is a single compact row, so short and long profiles both fit the page.
   Optional parts appear only when the data has a value; nothing is shown for missing values.
   In the private preview, proposed wording from the preview settings fills empty fields and
   carries a review flag.
@@ -10,63 +14,82 @@
 {%- assign interests = person.interests | default: proposed.interests -%}
 {%- assign bio = person.bio | default: proposed.bio -%}
 {%- assign email = person.email | default: proposed.email -%}
-<article class="card profile" id="{{ person.id }}" aria-labelledby="{{ person.id }}-name" tabindex="-1">
+{%- assign area = site.data.research | where: "id", person.area | first -%}
+{%- assign has_detail = false -%}
+{%- if interests.size > 0 or bio or person.program.size > 0 -%}{%- assign has_detail = true -%}{%- endif -%}
+<article class="card profile{% if has_detail %} has-detail{% endif %}" id="{{ person.id }}" aria-labelledby="{{ person.id }}-name" tabindex="-1">
   <div class="profile-identity">
-    <h3 id="{{ person.id }}-name">{{ person.name }}</h3>
-    {%- if person.title %}
-    <p class="profile-title">{{ person.title }}</p>
+    {%- if person.photo %}
+    <img class="profile-photo" src="{{ person.photo | relative_url }}" width="240" height="300" alt="{{ person.photo_alt | default: person.name | escape }}" loading="lazy" decoding="async">
     {%- endif %}
-    {%- if person.role %}
-    <p class="meta-line">{{ person.role }}</p>
-    {%- endif %}
-  </div>
-  {%- if interests and interests.size > 0 %}
-  <div class="profile-interests">
-    <p class="label" id="{{ person.id }}-interests">Research interests</p>
-    <ul aria-labelledby="{{ person.id }}-interests">
-      {%- for interest in interests %}
-      <li>{{ interest }}</li>
-      {%- endfor %}
-    </ul>
-  </div>
-  {%- endif %}
-  {%- if bio %}
-  <div class="prose">{{ bio | markdownify }}</div>
-  {%- endif %}
-  {%- if person.program and person.program.size > 0 %}
-  <div class="profile-program">
-    {%- if person.program_intro %}
-    <p>{{ person.program_intro }}</p>
-    {%- endif %}
-    {%- for project_id in person.program %}
-      {%- for area in site.data.research %}
-        {%- assign project = area.projects | where: "id", project_id | first -%}
-        {%- if project and project.publish %}
-    {%- assign site_link = project.links | where: "approved", true | first %}
-    <div class="ruled-item">
-      <h4>{% if site_link and site_link.url and site_link.url != "" %}<a href="{{ site_link.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h4>
-      <p>{{ project.summary }}</p>
+    <div class="profile-name">
+      <h3 id="{{ person.id }}-name">{{ person.name }}</h3>
+      {%- if person.title %}
+      <p class="profile-title">{{ person.title }}</p>
+      {%- endif %}
+      {%- if person.role %}
+      <p class="meta-line">{{ person.role }}</p>
+      {%- endif %}
     </div>
-        {%- endif -%}
+    {%- if area %}
+    <div class="profile-area">
+      <p class="label">Research area</p>
+      <p><a href="{{ '/projects/' | relative_url }}#{{ area.id }}">{{ area.title }}</a></p>
+      <p class="meta-line">{{ area.description }}</p>
+    </div>
+    {%- endif %}
+    {%- if person.links or email %}
+    <ul class="link-rows">
+      {%- for link in person.links %}{% if link.url and link.url != "" %}
+      <li><a href="{{ link.url }}">{{ link.label }}<span class="visually-hidden">: {{ person.name }}</span></a></li>
+      {%- endif %}{% endfor %}
+      {%- if email and email != "" %}
+      <li><a href="mailto:{{ email }}">{{ email }}</a></li>
+      {%- endif %}
+    </ul>
+    {%- endif %}
+    {%- if site.preview_mode %}
+    {%- unless email and email != "" %}{% include review-flag.html text=site.preview.flags.email %}{% endunless %}
+    {%- endif %}
+  </div>
+  {%- if has_detail %}
+  <div class="profile-detail">
+    {%- if interests and interests.size > 0 %}
+    <div class="profile-interests">
+      <h4 class="label" id="{{ person.id }}-interests">Research interests</h4>
+      <ul aria-labelledby="{{ person.id }}-interests">
+        {%- for interest in interests %}
+        <li>{{ interest }}</li>
+        {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+    {%- if bio %}
+    <div class="prose">{{ bio | markdownify }}</div>
+    {%- endif %}
+    {%- if person.program and person.program.size > 0 %}
+    <div class="profile-program">
+      <h4 class="label">{{ person.program_heading | default: "Projects" }}</h4>
+      <ul class="program-list">
+      {%- for project_id in person.program %}
+        {%- for a in site.data.research %}
+          {%- assign project = a.projects | where: "id", project_id | first -%}
+          {%- if project and project.publish %}
+        {%- assign site_link = project.links | where: "approved", true | first %}
+        <li class="ruled-item">
+          <h5>{% if site_link and site_link.url and site_link.url != "" %}<a href="{{ site_link.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h5>
+          <p>{{ project.people_summary | default: project.summary }}</p>
+        </li>
+          {%- endif -%}
+        {%- endfor %}
       {%- endfor %}
-    {%- endfor %}
+      </ul>
+    </div>
+    {%- endif %}
+    {%- if person.closing %}
+    <div class="prose">{{ person.closing | markdownify }}</div>
+    {%- endif %}
   </div>
   {%- endif %}
-  {%- if person.closing %}
-  <div class="prose">{{ person.closing | markdownify }}</div>
-  {%- endif %}
-  {%- if person.links or email %}
-  <ul class="link-rows">
-    {%- for link in person.links %}{% if link.url and link.url != "" %}
-    <li><a href="{{ link.url }}">{{ link.label }}</a></li>
-    {%- endif %}{% endfor %}
-    {%- if email and email != "" %}
-    <li><a href="mailto:{{ email }}">{{ email }}</a></li>
-    {%- endif %}
-  </ul>
-  {%- endif %}
-  {%- if site.preview_mode %}
-  {%- unless email and email != "" %}{% include review-flag.html text=site.preview.flags.email %}{% endunless %}
-  {% include review-flag.html text=proposed.flag %}
-  {%- endif %}
+  {%- if site.preview_mode %}{% include review-flag.html text=proposed.flag %}{% endif %}
 </article>

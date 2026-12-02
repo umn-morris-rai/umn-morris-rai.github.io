@@ -1,0 +1,29 @@
+{%- comment -%}
+  Short project card (homepage "Selected research projects"). Parameter: project.
+  Order: name (linking to the project on the Projects page), descriptor and status, image and caption,
+  one-sentence description, project links. From 960px the cards share rows (CSS subgrid), so the
+  names, images, descriptions and links line up across the three cards.
+{%- endcomment -%}
+{%- assign project = include.project -%}
+{%- assign t = project.teaser -%}
+<article class="card teaser" aria-labelledby="teaser-{{ project.id }}">
+  <h3 class="teaser-name" id="teaser-{{ project.id }}"><a href="{{ '/projects/' | relative_url }}#{{ project.id }}">{{ project.name }}</a></h3>
+  <div class="teaser-meta">
+    {%- if project.descriptor %}
+    <p class="teaser-descriptor">{{ project.descriptor }}</p>
+    {%- endif %}
+    <p class="teaser-status">{% include status-label.html status=project.status %}</p>
+  </div>
+  {%- if t and t.image %}
+  <figure class="teaser-figure">
+    {% include picture.html image=t.image width=t.width height=t.height alt=t.alt class=t.position sizes="(min-width: 60em) 330px, (min-width: 37.5em) calc(50vw - 100px), calc(100vw - 84px)" %}
+    {%- if t.caption %}
+    <figcaption>{{ t.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>
+    {%- endif %}
+  </figure>
+  {%- else %}
+  <div class="teaser-figure" aria-hidden="true"></div>
+  {%- endif %}
+  <p class="teaser-summary">{{ project.home_summary | default: project.question }}</p>
+  {% include resource-links.html project=project compact=true %}
+</article>

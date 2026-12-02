@@ -18,7 +18,8 @@ description: How students and colleagues can get involved in the UMN-Morris Resp
       {%- for q in gi.questions %}
       {%- assign area = site.data.research | where: "id", q.area | first -%}
       {%- assign card_id = q.area | append: "-questions" %}
-      {% include research-card.html id=card_id title=area.title lead=area.lead text=q.text %}
+      {%- assign link = "/projects/#" | append: area.id %}
+      {% include research-card.html id=card_id title=area.title lead=area.lead text=q.text link=link link_text="Research in this area" %}
       {%- endfor %}
     </div>
     <p class="text-column">{{ gi.kinds_of_work }}</p>

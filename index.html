@@ -7,7 +7,13 @@ title: Home
   <span class="gold-line" aria-hidden="true"></span>
   <div class="hero-columns">
     <h1>{{ site.tagline }}</h1>
-    <p class="hero-mission">{{ lab.mission }}</p>
+    <div class="hero-text">
+      <p class="hero-mission">{{ lab.mission }}</p>
+      <ul class="hero-links">
+        <li>{% include emphasis-link.html url="/projects/" text="Explore our research" %}</li>
+        <li>{% include emphasis-link.html url="/people/" text="Meet the co-directors" %}</li>
+      </ul>
+    </div>
   </div>
 </div>
 
@@ -16,10 +22,36 @@ title: Home
     <h2 id="research-areas">Research areas</h2>
     <div class="card-grid">
       {%- for area in site.data.research %}
-      {% include research-card.html id=area.id title=area.title lead=area.lead text=area.description %}
+      {%- assign link = "/projects/#" | append: area.id %}
+      {% include research-card.html id=area.id title=area.title lead=area.lead text=area.description link=link link_text="Research in this area" %}
       {%- endfor %}
     </div>
-    {% include emphasis-link.html url="/projects/" text="See our projects" %}
+  </div>
+</section>
+
+{%- comment -%}
+  Selected research projects: projects with featured: true, grouped under their research area so
+  that the section never presents one area's projects as the lab's whole program.
+{%- endcomment %}
+<section class="section section-tight" aria-labelledby="selected-projects">
+  <div class="wrap">
+    <div class="section-heading">
+      <h2 id="selected-projects">Selected research projects</h2>
+      {% include emphasis-link.html url="/projects/" text="All projects" %}
+    </div>
+    {%- for area in site.data.research %}
+    {%- assign featured = area.projects | where: "publish", true | where: "featured", true -%}
+    {%- if featured.size > 0 %}
+    <div class="teaser-group">
+      <p class="eyebrow">{{ area.title }} <span class="eyebrow-sep" aria-hidden="true">·</span> Led by {{ area.lead }}</p>
+      <div class="teaser-grid">
+        {%- for project in featured %}
+        {% include project-teaser.html project=project %}
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endif %}
+    {%- endfor %}
   </div>
 </section>
 
@@ -30,26 +62,21 @@ title: Home
   </div>
 </section>
 
-<section class="section" aria-labelledby="news">
-  <div class="wrap">
-    <h2 id="news">News</h2>
-    <ul class="news-list news-list-compact">
-      {%- for post in site.posts limit: 3 %}
-      <li class="news-entry">
-        <p class="news-date"><time datetime="{{ post.date | date: '%Y-%m-%d' }}">{{ post.date | date: "%B %-d, %Y" }}</time></p>
-        <a class="news-headline" href="{{ post.url | relative_url }}">{{ post.title }}</a>
-      </li>
-      {%- endfor %}
-    </ul>
-  </div>
-</section>
-
-<section class="section section-callout" aria-labelledby="students-callout">
-  <div class="wrap">
-    <div class="callout">
+<div class="section section-last">
+  <div class="wrap news-and-callout">
+    <section class="home-news" aria-labelledby="news">
+      <h2 id="news">News</h2>
+      <ul class="news-list news-list-compact">
+        {%- for post in site.posts limit: 3 %}
+        {% include news-entry.html post=post heading="h3" %}
+        {%- endfor %}
+      </ul>
+      {% include emphasis-link.html url="/news/" text="All news" %}
+    </section>
+    <section class="callout" aria-labelledby="students-callout">
       <h2 class="callout-title" id="students-callout">{{ lab.students_callout.title }}</h2>
       <p>{{ lab.students_callout.text }}</p>
       {% include emphasis-link.html url=lab.students_callout.link text=lab.students_callout.link_text %}
-    </div>
+    </section>
   </div>
-</section>
+</div>

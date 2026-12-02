@@ -1,0 +1,19 @@
+{%- comment -%}
+  A project's approved links (project website, demonstration). Parameters: project; compact (true on
+  the homepage: no notes). The visible label is short ("Project website", "Watch demonstration");
+  the accessible name adds the project name ("Project website: Glass Box AI Tutor"). Notes are
+  announced with their link (aria-describedby). The chevron stays with the last word.
+{%- endcomment -%}
+{%- assign project = include.project -%}
+{%- assign shown_links = project.links | where: "approved", true -%}
+{%- if shown_links and shown_links.size > 0 %}
+<ul class="resource-links{% if include.compact %} resource-links-compact{% endif %}">
+  {%- for link in shown_links %}{% if link.url and link.url != "" %}
+  {%- assign note_id = include.prefix | append: project.id | append: "-link-" | append: forloop.index | append: "-note" %}
+  <li><a class="emphasis-link" href="{{ link.url }}"{% if link.note and include.compact != true %} aria-describedby="{{ note_id }}"{% endif %}>{{ link.label }}{% unless link.label contains project.name %}<span class="visually-hidden">: {{ project.name }}</span>{% endunless %}{% include icon.html name="chevron-right" %}</a>
+    {%- if link.note and include.compact != true %}
+    <p class="meta-line" id="{{ note_id }}">{{ link.note }}</p>
+    {%- endif %}</li>
+  {%- endif %}{% endfor %}
+</ul>
+{%- endif %}

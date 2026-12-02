@@ -4,10 +4,29 @@ title: Projects
 permalink: /projects/
 description: Research projects of the UMN-Morris Responsible AI Lab, in its two research areas.
 ---
+{%- comment -%} Build each area's project list once (public projects, plus proposed ones in the private preview). {%- endcomment -%}
 {% include page-intro.html lead="The lab's research is organized into two areas, each led by one of the co-directors." %}
 
 <div class="wrap jump-wrap">
-  {% include jump-links.html links=site.data.research %}
+  <nav class="jump-links project-index" aria-label="On this page">
+    <p class="jump-links-label" aria-hidden="true">On this page</p>
+    <ul class="project-index-areas">
+      {%- for area in site.data.research %}
+      {%- assign projects = area.projects | where: "publish", true -%}
+      {%- if site.preview_mode and site.preview.projects[area.id] -%}{%- assign projects = projects | concat: site.preview.projects[area.id] -%}{%- endif %}
+      <li>
+        <a class="jump-link jump-link-area" href="#{{ area.id }}"><span>{{ area.title }}</span>{% include icon.html name="chevron-down" %}</a>
+        {%- if projects.size > 0 %}
+        <ul class="project-index-projects">
+          {%- for project in projects %}
+          <li><a class="jump-link" href="#{{ project.id }}"><span>{{ project.name }}</span></a></li>
+          {%- endfor %}
+        </ul>
+        {%- endif %}
+      </li>
+      {%- endfor %}
+    </ul>
+  </nav>
 </div>
 
 {%- for area in site.data.research %}

@@ -1,9 +1,12 @@
 {%- comment -%}
-  One research area, as a card. Parameters: title, lead (a name), text.
-  The same component is used for both areas, so they always have equal prominence.
+  One research area, as a card. Parameters: id, title, lead (a name), text; link (optional) and
+  link_text. The same component is used for both areas, so they always have equal prominence.
 {%- endcomment -%}
 <article class="card research-card" aria-labelledby="{{ include.id }}">
   <h3 id="{{ include.id }}">{{ include.title }}</h3>
   <p class="meta-line">Led by {{ include.lead }}</p>
   <p>{{ include.text }}</p>
+  {%- if include.link %}
+  <p class="card-link">{% include emphasis-link.html url=include.link text=include.link_text hidden=include.title %}</p>
+  {%- endif %}
 </article>

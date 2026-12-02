@@ -6,7 +6,8 @@
 #   publish: true | false          only published projects appear
 #   status: shown in the grey tag (for example "In development")
 #   question_label / question:     the central research question
-#   summary:                       one or two sentences, used on the People page
+#   summary:                       an earlier People-page summary; no longer shown (people_summary is used
+#                                  instead); kept for reference
 #   description:                   one or more paragraphs; leave a blank line between paragraphs
 #   status_note:                   what is ongoing, and what (if anything) is established
 #   investigations:                optional list of { title, description }
@@ -17,6 +18,19 @@
 #                                  note (optional) is a short explanation shown under the link.
 #                                  The first approved link is the project website (linked from the People page).
 #   outputs:                       optional list of { type, citation, url }; shown when present
+#   featured: true                 shows the project in "Selected research projects" on the homepage,
+#                                  grouped under its research area
+#   descriptor:                    short descriptive label on the homepage card (not a formal subtitle)
+#   home_summary:                  one sentence on the homepage card (the full question stays on Projects)
+#   people_summary:                one or two sentences on the People page
+#   teaser:                        optional homepage image { image, width, height, alt, caption, position };
+#                                  position "top" keeps the top of a screenshot when the image is cropped
+#   figures: credit (optional)     source and licence line, shown after the caption
+#   figures: large, large_width, large_height, label (optional)
+#                                  a larger version of a screenshot, linked as "View larger image";
+#                                  label names the image in the link's accessible name
+#   links: label is the visible text ("Project website", "Watch demonstration"); the project name is
+#          added for screen readers
 
 - id: education
   title: Responsible AI in Education and Scholarship
@@ -27,6 +41,10 @@
     - id: glass-box
       publish: true
       name: Glass Box AI Tutor
+      featured: true
+      descriptor: AI-assisted instruction
+      home_summary: Investigating how AI-assisted instruction affects independent reasoning, critical thinking, and other student learning outcomes.
+      people_summary: Investigating AI-assisted instruction, student intellectual agency, and learning outcomes.
       status: Active research
       lead_text: Led by Mark Collier
       question_label: Research question
@@ -41,12 +59,32 @@
 
         The project does not presuppose that AI assistance necessarily improves learning.
       status_note: A functioning educational AI research prototype has been developed. Its educational effectiveness remains an empirical research question.
+      # Still from the recorded demonstration on the project website (frame at 1:50.4, cropped to the
+      # application screen, excluding the mouse pointer; synthetic data). Not a separate screenshot.
+      teaser:
+        image: /assets/images/glass-box/gb-feedback
+        width: 760
+        height: 475
+        position: top
+        alt: "The tutor's feedback on a first response: it notes that the response does not yet address a counter-argument and asks the student to revise."
+        caption: Still from the recorded demonstration (synthetic data).
+      figures:
+        - image: /assets/images/glass-box/gb-feedback
+          width: 760
+          height: 475
+          alt: "The Glass-Box AI Tutor's assignment screen. The question prompt asks the student to defend a position on whether some possible AIs could have the same moral rights as humans, and to address at least one counter-consideration. Below it, “Feedback 1 of 2: Revision available” says that the response gives a clear position and explains why consciousness and the capacity to suffer could matter for moral status, but does not yet address a counter-argument, and asks the student to identify a plausible objection and explain how they would respond. A Request Review button follows."
+          caption: "Targeted feedback: the tutor asks the student to supply and address a counter-argument, without supplying one. The student may revise, or request instructor review."
+          label: Glass Box AI Tutor feedback screen
+          large: /assets/images/glass-box/gb-feedback-large.jpg
+          large_width: 1026
+          large_height: 641
+      figures_note: Still from the recorded demonstration, which uses the application's interface with synthetic student responses and prepared feedback.
       # The first approved link is the project website; the project's name on the People page links to it.
       links:
-        - label: Explore the Glass Box AI Tutor
+        - label: Project website
           url: https://mdcollier.github.io/glass-box-tutor-site/
           approved: true
-        - label: Watch the tutor demonstration
+        - label: Watch demonstration
           url: https://mdcollier.github.io/glass-box-tutor-site/demo.html
           note: Approximately five minutes. Captioned recording of the application using synthetic student responses and prepared feedback.
           approved: true
@@ -54,6 +92,10 @@
     - id: reading-desk
       publish: true
       name: Modern Philosophy Reading Desk
+      featured: true
+      descriptor: AI-assisted philosophical reading
+      home_summary: Investigating AI-assisted philosophical reading and interpretation while preserving textual accuracy, interpretive accountability, and independent judgment.
+      people_summary: Investigating AI-assisted philosophical reading, interpretive reliability, and independent philosophical inquiry. The project extends the methodological foundations of HumeBot across six modern philosophers.
       status: In development
       lead_text: Led by Mark Collier
       question_label: Research question
@@ -66,6 +108,13 @@
 
         A central methodological concern is the distinction between textual accuracy and interpretive reliability: an AI-generated explanation may cite genuine passages without adequately representing an author's arguments or position. The project therefore treats verifying textual evidence, evaluating philosophical interpretations, and establishing educational benefits as separate questions. Whether AI-assisted reading contributes to philosophical understanding, critical thinking, and independent inquiry remains an open research question.
       status_note: "The Reading Desk's reading and teaching environment has been implemented and tested as software using a demonstration course. Mark Collier plans to introduce the Modern Philosophy Reading Desk in Spring 2027 at the University of Minnesota Morris, in Philosophy 3151: History of Modern Philosophy. Research continues on AI-generated philosophical explanations and the educational role of the integrated environment. Classroom deployment and AI answering remain subject to the necessary institutional approvals and scholarly qualification. No philosopher-specific answering system has yet been qualified and authorized for classroom use, and the environment's educational effectiveness has not yet been studied."
+      teaser:
+        image: /assets/images/reading-desk/rd-explanation-evidence
+        width: 760
+        height: 591
+        position: top
+        alt: "A recorded HumeBot explanation, divided into cited sentences, beside the passage of Hume's Enquiry that it cites."
+        caption: Development application, illustrative course; a recorded research example.
       # Screenshots from the project website (publication-approved; handoff of 1 December 2026).
       # image: path without extension; .webp and .jpg exist at 480 and 760 pixels wide.
       figures:
@@ -74,17 +123,25 @@
           height: 591
           alt: "The Reading Desk showing a recorded HumeBot answer to a question about Hume's claim that we have no idea of power. The answer is divided into numbered sentences, each with paragraph citations; beside it, the cited passage from section VII of Hume's Enquiry is shown with the cited words highlighted."
           caption: "A recorded HumeBot explanation beside its textual evidence: each sentence's citations can be compared with Hume's text. A recorded research example, not a live response."
+          label: HumeBot explanation and its textual evidence
+          large: /assets/images/reading-desk/rd-explanation-evidence-large.jpg
+          large_width: 1400
+          large_height: 1088
         - image: /assets/images/reading-desk/rd-reader-note
           width: 760
           height: 428
           alt: "The Reading Desk's reader showing a passage of Hume's Enquiry with a phrase highlighted, and a side panel with the reader's private note: “If Hume denies that we have an idea of power, how can he define a cause?”"
           caption: "Reading first: a private note on a passage of Hume's *Enquiry concerning Human Understanding*."
+          label: private note on a passage of Hume's Enquiry
+          large: /assets/images/reading-desk/rd-reader-note-large.jpg
+          large_width: 1400
+          large_height: 788
       figures_note: Screenshots of the development application, from the project website. They show an illustrative demonstration course and illustrative student contributions.
       links:
-        - label: Explore the Modern Philosophy Reading Desk
+        - label: Project website
           url: https://mdcollier.github.io/humebot-site/
           approved: true
-        - label: Watch the Reading Desk demonstration
+        - label: Watch demonstration
           url: https://mdcollier.github.io/humebot-site/demo.html#reading-desk-film
           note: Recorded, captioned film, 4 minutes 44 seconds. The demonstration uses an illustrative course and student contributions. The HumeBot explanation is a recorded research example rather than a live response.
           approved: true
@@ -92,6 +149,10 @@
     - id: historical-libraries
       publish: true
       name: Historical Libraries
+      featured: true
+      descriptor: AI-assisted discovery in intellectual history
+      home_summary: Pursuing discoveries in the history of philosophy while developing and evaluating responsible methods of AI-assisted scholarship.
+      people_summary: Pursuing discoveries in the history of philosophy while developing and evaluating AI-assisted methods of scholarship.
       status: Active research
       lead_text: Led by Mark Collier
       question_label: Research question
@@ -109,8 +170,29 @@
           description: David Hume's intellectual environment during his French residence, including the historical library collections, philosophical and theological texts, and other intellectual resources potentially available to him. The investigation seeks to reconstruct aspects of this environment and to identify historically meaningful avenues for further scholarship.
         - title: Libraries of the Founders
           description: Historical libraries, the Scottish Enlightenment, and the intellectual formation of the American Founders. The investigation examines historical collections and the intellectual resources potentially available to the Founders, with particular attention to possible relationships between Scottish Enlightenment thought and American political and philosophical ideas.
+      # Images and credits from the project website (Hume and La Flèche; Libraries of the Founders pages).
+      teaser:
+        image: /assets/images/historical-libraries/la-fleche-boudan-1695
+        width: 760
+        height: 546
+        alt: "A hand-colored bird's-eye drawing of the Jesuit college at La Flèche in 1695: buildings around four courtyards with a church at the center, and walled gardens behind."
+        caption: "Louis Boudan, the Jesuit college at <span lang=\"fr\">La Flèche</span>, 1695 (public domain)."
+      figures:
+        - image: /assets/images/historical-libraries/la-fleche-boudan-1695
+          width: 760
+          height: 546
+          alt: "A hand-colored bird's-eye drawing of the college: ranges of buildings around four courtyards with a church at the center, and behind them walled gardens and orchards laid out in squares. A numbered key in French runs down the right-hand side."
+          caption: "Hume and La Flèche: the Jesuit college at <span lang=\"fr\">La Flèche</span> in 1695, forty years before Hume's stay."
+          credit: "Louis Boudan, <cite lang=\"fr\">Veüe du Collège des Jésuites de La Flèche</cite>, 1695. <span lang=\"fr\">Bibliothèque nationale de France</span> (Gallica). Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vue_du_Coll%C3%A8ge_des_J%C3%A9suites_de_La_Fl%C3%A8che_(Boudan,_1695).jpg)."
+        - image: /assets/images/historical-libraries/jefferson-library
+          width: 760
+          height: 608
+          alt: "A curved wall of tall glass bookcases filled with leather-bound volumes, beneath a painted and gilded vaulted ceiling with a mural of allegorical figures."
+          caption: "Libraries of the Founders: Thomas Jefferson's library as reconstructed in an exhibition at the Library of Congress."
+          credit: "Photograph: Smash the Iron Cage, 2015, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Thomas_Jefferson%27s_Library-2.jpg); resized."
+      figures_note: Images from the project website.
       links:
-        - label: Explore Historical Libraries
+        - label: Project website
           url: https://mdcollier.github.io/historical-libraries/
           approved: true
 

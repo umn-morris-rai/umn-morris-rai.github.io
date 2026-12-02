@@ -1,0 +1,8 @@
+{%- comment -%}
+  Responsive image: WebP with a JPEG fallback, 480 and 760 pixels wide, lazy-loaded.
+  Parameters: image (path without extension), width, height, alt, sizes, class (optional).
+{%- endcomment -%}
+<picture>
+  <source type="image/webp" srcset="{{ include.image | relative_url }}-480.webp 480w, {{ include.image | relative_url }}-760.webp 760w" sizes="{{ include.sizes }}">
+  <img{% if include.class %} class="{{ include.class }}"{% endif %} src="{{ include.image | relative_url }}-760.jpg" srcset="{{ include.image | relative_url }}-480.jpg 480w, {{ include.image | relative_url }}-760.jpg 760w" sizes="{{ include.sizes }}" width="{{ include.width }}" height="{{ include.height }}" alt="{{ include.alt | escape }}" loading="lazy" decoding="async">
+</picture>

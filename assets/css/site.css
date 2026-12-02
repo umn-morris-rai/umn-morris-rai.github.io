@@ -1,6 +1,10 @@
 /*
   UMN-Morris Responsible AI Lab: site stylesheet.
-  Implements the approved Figma designs (Revision 3.1, and Revision 3 for News and the article).
+  Implements the approved Figma designs (Revision 3.1, and Revision 3 for News and the article),
+  with the Stage 2 refinement (December 2026): homepage project teasers, the restructured project
+  card, the grouped project index, faculty profiles in rows, and shared figure and link components;
+  and Stage 2.1: quieter status labels, larger section headings, moderated vertical spacing, a
+  project card whose two columns run independently, and homepage cards aligned row by row.
   Sections: 1 fonts, 2 tokens, 3 base, 4 layout, 5 header and navigation, 6 components,
   7 pages, 8 footer, 9 review notes, 10 user preferences (forced colors, reduced motion, print).
   Sizes are in rem (1rem = 16px at the browser's default text size) so that text grows with the
@@ -95,7 +99,7 @@
     --bp-stack: 24px;
     --bp-grid-gap: 24px;
     --type-h1: 600 2rem/2.5rem var(--font-heading);          /* 32/40 */
-    --type-h2: 600 1.625rem/2.125rem var(--font-heading);    /* 26/34 */
+    --type-h2: 600 1.6875rem/2.25rem var(--font-heading);    /* 27/36 */
     --type-h3: 600 1.375rem/1.875rem var(--font-heading);    /* 22/30 */
     --type-intro: 400 1.25rem/1.875rem var(--font-body);     /* 20/30 */
   }
@@ -104,13 +108,13 @@
 /* Desktop, 960px and wider */
 @media (min-width: 60em) {
   :root {
-    --bp-section-y: 48px;
-    --bp-hero-y: 72px;
+    --bp-section-y: 44px;
+    --bp-hero-y: 56px;
     --bp-card-pad: 32px;
     --bp-stack: 24px;
     --bp-grid-gap: 32px;
     --type-h1: 600 2.25rem/3rem var(--font-heading);         /* 36/48 */
-    --type-h2: 600 1.875rem/2.5rem var(--font-heading);      /* 30/40 */
+    --type-h2: 600 2rem/2.625rem var(--font-heading);        /* 32/42 */
     --type-h3: 600 1.5rem/2rem var(--font-heading);          /* 24/32 */
     --type-h4: 700 1.25rem/1.75rem var(--font-heading);      /* 20/28 */
     --type-intro: 400 1.375rem/2.0625rem var(--font-body);   /* 22/33 */
@@ -129,12 +133,13 @@ body {
   font: var(--type-body);
   overflow-wrap: break-word;
 }
-h1, h2, h3, h4, p, ul, ol, blockquote, figure { margin: 0; }
+h1, h2, h3, h4, h5, p, ul, ol, blockquote, figure { margin: 0; }
 h1, h2, h3, h4 { color: var(--color-text); text-wrap: balance; }
 h1 { font: var(--type-h1); max-width: 900px; }
 h2 { font: var(--type-h2); }
 h3 { font: var(--type-h3); }
 h4 { font: var(--type-h4); }
+h5 { font: var(--type-h4); }
 ul, ol { padding: 0; }
 img { max-width: 100%; height: auto; }
 .nowrap { white-space: nowrap; }
@@ -174,6 +179,9 @@ a:focus-visible { background: var(--color-focus-highlight); color: var(--color-l
 .section { padding-block: var(--bp-section-y); }
 .section > .wrap { display: flex; flex-direction: column; gap: var(--bp-stack); align-items: flex-start; }
 .section-last { padding-bottom: var(--bp-hero-y); }
+.section-tight { padding-top: 0; }
+/* Section heading with a link beside it ("All projects"). */
+.section-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 24px; width: 100%; }
 .band { background: var(--color-band); }
 .text-column { max-width: var(--text-width); }
 .prose > * + * { margin-top: 1rem; }
@@ -346,6 +354,7 @@ main:focus { outline: none; }
   font-weight: 600;
 }
 .emphasis-link .icon { text-decoration: none; }
+.card-link { margin-top: auto; padding-top: 4px; }
 
 /* Gold-ruled item: research program items, investigations. */
 .ruled-item {
@@ -356,15 +365,12 @@ main:focus { outline: none; }
   gap: 4px;
 }
 
-/* Tag ("In development"). */
-.tag {
-  align-self: flex-start;
-  padding: 4px 12px;
-  background: var(--color-band);
-  border: 1px solid var(--gray-medium);
-  border-radius: 3px;
-  font: var(--type-meta);
-  color: var(--color-text);
+/* Research status ("Active research", "In development"): a quiet label, not a button-like tag. */
+.status-label {
+  font: 600 0.8125rem/1.25rem var(--font-body);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-secondary);
 }
 
 /* Rows of stand-alone links (profile links, contact links): 44px each. */
@@ -387,9 +393,12 @@ main:focus { outline: none; }
 .hero-columns { display: grid; gap: var(--bp-stack); }
 .hero h1 { max-width: 420px; }
 .hero-mission { font: var(--type-intro); max-width: var(--text-width); }
+.hero-text { display: flex; flex-direction: column; gap: 12px; }
+.hero-links { list-style: none; display: flex; flex-wrap: wrap; column-gap: 32px; }
 @media (min-width: 60em) {
+  .hero { padding-bottom: 0; }
   .hero-columns { grid-template-columns: minmax(0, 470fr) minmax(0, 658fr); gap: 72px; }
-  .hero h1 { max-width: none; }
+  .hero h1 { max-width: none; font-size: 2.5rem; line-height: 3.25rem; } /* 40/52 */
 }
 
 /* Page intro (People, Projects, News, Get involved) */
@@ -401,6 +410,10 @@ main:focus { outline: none; }
 }
 .page-intro .lead { font: var(--type-intro); max-width: var(--text-width); }
 .page-intro + .section, .page-intro + .flag-wrap { margin-top: 0; }
+/* Moderate spacing: a section directly after a page introduction starts closer to it, and two
+   consecutive white sections share one gap instead of two. */
+.page-intro + .section, .jump-wrap + .section { padding-top: calc(var(--bp-stack) + 8px); }
+.section:not(.band):not(.area-section) + .section:not(.band):not(.area-section) { padding-top: 0; }
 .flag-wrap { padding-top: var(--bp-stack); max-width: none; }
 .flag-wrap .review-flag { max-width: 360px; }
 
@@ -426,6 +439,16 @@ main:focus { outline: none; }
 @media (min-width: 52.5em) {
   .phone-only { display: none; }
 }
+/* Projects page index: each research area with its projects beneath; the two areas side by side
+   from 840px, in equal columns. */
+.project-index { max-width: none; width: 100%; }
+.project-index .project-index-areas { display: grid; gap: 8px; }
+.jump-link-area { font-weight: 600; }
+.jump-links.project-index ul.project-index-projects { list-style: none; display: flex; flex-direction: column; padding-left: 16px; border-left: 3px solid var(--gold); margin-block: 2px 8px; }
+.project-index-projects .jump-link { min-height: 2.5rem; }
+@media (min-width: 52.5em) {
+  .project-index .project-index-areas { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; align-items: start; }
+}
 
 /* Research areas and project cards */
 .area-header {
@@ -436,47 +459,125 @@ main:focus { outline: none; }
 }
 .area-description { max-width: var(--text-width); }
 .project-list { display: flex; flex-direction: column; gap: var(--bp-grid-gap); width: 100%; }
-.project-card { gap: 18px; }
-.project-identity, .project-body { display: flex; flex-direction: column; min-width: 0; }
-.project-identity { gap: 12px; }
-.project-body { gap: 18px; }
+.project-card { gap: 20px; }
+.project-head, .project-body, .project-aside, .project-figures { display: flex; flex-direction: column; min-width: 0; }
+.project-head { gap: 10px; }
+.project-head h3 { color: var(--maroon); }
+.project-meta { font: var(--type-small); color: var(--color-text-secondary); margin-top: -4px; }
+.project-body { gap: 16px; }
+.project-lede { font: 400 1.125rem/1.75rem var(--font-body); }
 .project-question {
   border-left: 3px solid var(--gold);
   padding: 4px 0 4px 16px;
+  margin-top: 4px;
   display: flex;
   flex-direction: column;
   gap: 4px;
+  max-width: var(--text-width);
 }
 .project-question .label { color: var(--color-text-secondary); }
 .project-question .question, .project-question blockquote { font-weight: 600; }
-.status-note { font: var(--type-small); color: var(--color-text-secondary); }
-/* Project figures: one or two screenshots under the description; two up from 960px. */
-.project-figures { display: grid; gap: 24px; }
+.status-note {
+  font: var(--type-small);
+  color: var(--color-text-secondary);
+  background: var(--off-white);
+  border-left: 3px solid var(--gray-light);
+  padding: 10px 14px;
+}
+.status-note-label { font-weight: 600; color: var(--color-text); }
+/* Project links (website, demonstration). The chevron follows the last word. */
+.resource-links { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.resource-links .emphasis-link { display: inline-block; padding-block: 10px; line-height: 1.5rem; }
+.resource-links .emphasis-link .icon { display: inline-block; vertical-align: -0.125em; margin-left: 6px; }
+.resource-links .meta-line { margin-top: -6px; padding-bottom: 4px; }
+.project-aside { gap: 24px; }
+.project-aside .resource-links { border-block: 1px solid var(--color-border); padding-block: 8px; }
+/* Figures with captions, credits and (for screenshots) a link to a larger version. */
+.project-figures { gap: 24px; }
 .project-figures figure { display: flex; flex-direction: column; gap: 8px; }
 .project-figures img { display: block; width: 100%; height: auto; border: 1px solid var(--color-border); }
-.project-figures figcaption { font: var(--type-small); color: var(--color-text-secondary); }
-@media (min-width: 60em) {
-  .project-figures { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  .project-figures .figures-note { grid-column: 1 / -1; }
-}
+figcaption { font: var(--type-small); color: var(--color-text-secondary); }
+figcaption .credit { display: block; margin-top: 4px; font-size: 0.875rem; line-height: 1.375rem; }
+.larger-link { display: block; width: fit-content; margin-top: 4px; padding-block: 2px; }
 .investigations, .outputs { display: flex; flex-direction: column; gap: 12px; }
+.investigations h5 { font: var(--type-h4); font-size: 1.125rem; line-height: 1.5rem; }
 .outputs ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .output-type { font-weight: 600; }
+/* From 960px: name and question top left; the description below them; links and figures in a
+   right-hand column spanning both rows. The second row is flexible, so the right-hand column never
+   stretches the first row (no gap between the question and the description). */
 @media (min-width: 60em) {
-  .project-card { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 48px; }
+  .project-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 360px;
+    grid-template-rows: auto 1fr;
+    column-gap: 48px;
+    row-gap: 24px;
+    align-items: start;
+  }
+  .project-head { grid-column: 1; grid-row: 1; }
+  .project-aside { grid-column: 2; grid-row: 1 / span 2; }
+  .project-body { grid-column: 1; grid-row: 2; max-width: var(--text-width); }
+  .project-lede { font: 400 1.25rem/1.875rem var(--font-body); }
 }
 
-/* Faculty profiles */
-.profile-grid { display: grid; gap: var(--bp-grid-gap); width: 100%; align-items: start; }
-.profile { gap: 18px; }
-.profile-identity { display: flex; flex-direction: column; gap: 2px; }
+/* Homepage: selected research projects, grouped by research area. */
+.teaser-group { display: flex; flex-direction: column; gap: 12px; width: 100%; }
+.eyebrow-sep { padding-inline: 4px; }
+.teaser-grid { display: grid; gap: var(--bp-grid-gap); width: 100%; }
+.teaser { gap: 6px; border-top: 1px solid var(--color-border); }
+.teaser-meta { display: flex; flex-direction: column; gap: 4px; }
+.teaser-name { font: var(--type-h3); }
+.teaser-name a { text-decoration-thickness: 1px; }
+.teaser-descriptor { font: 600 1rem/1.5rem var(--font-body); color: var(--color-text-secondary); }
+.teaser-figure { margin: 10px 0 6px; display: flex; flex-direction: column; gap: 6px; }
+.teaser-figure img { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; object-position: center; border: 1px solid var(--color-border); }
+.teaser-figure img.top { object-position: top; }
+.teaser-summary { font: var(--type-small); color: var(--color-text); }
+@media (min-width: 37.5em) {
+  .teaser-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .teaser-figure img { aspect-ratio: 8 / 5; }
+}
+@media (min-width: 60em) {
+  .teaser-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  /* Shared rows: names, descriptors, images, descriptions and links line up across the cards. */
+  @supports (grid-template-rows: subgrid) {
+    .teaser { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 6px; align-content: start; }
+    .teaser .resource-links { align-self: start; }
+  }
+}
+
+/* Faculty profiles: one row per person. With a biography: identity column and detail column from
+   840px. Without one: identity, research area and links side by side, so a short profile stays compact. */
+.profile-list { display: flex; flex-direction: column; gap: var(--bp-grid-gap); width: 100%; }
+.profile { gap: 20px; }
+.profile-identity, .profile-detail { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.profile-name { display: flex; flex-direction: column; gap: 2px; }
 .profile-title { font-weight: 600; }
+.profile-photo { display: block; width: 160px; height: auto; border: 1px solid var(--color-border); }
+.profile-area { display: flex; flex-direction: column; gap: 2px; }
+.profile-area .label { color: var(--color-text-secondary); }
 .profile-interests { display: flex; flex-direction: column; gap: 4px; }
 .profile-interests ul { padding-left: 1.1em; }
-.profile-program { display: flex; flex-direction: column; gap: 18px; }
+.profile-program { display: flex; flex-direction: column; gap: 12px; }
+.program-list { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+.program-list h5 { font: var(--type-h4); font-size: 1.125rem; line-height: 1.5rem; }
+.program-list .ruled-item { gap: 2px; }
 .profile .link-rows { margin-top: -8px; }
 @media (min-width: 52.5em) {
-  .profile-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .profile.has-detail { display: grid; grid-template-columns: 300px minmax(0, 1fr); column-gap: 48px; align-items: start; }
+  .profile-detail { max-width: var(--text-width); }
+  .profile:not(.has-detail) .profile-identity {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    grid-template-areas: "name area" "links area";
+    column-gap: 48px;
+    row-gap: 8px;
+    align-items: start;
+  }
+  .profile:not(.has-detail) .profile-name { grid-area: name; }
+  .profile:not(.has-detail) .profile-area { grid-area: area; max-width: var(--text-width); }
+  .profile:not(.has-detail) .link-rows { grid-area: links; margin-top: 0; }
 }
 
 /* News */
@@ -488,7 +589,9 @@ main:focus { outline: none; }
   padding-block: 18px;
   border-bottom: 1px solid var(--color-border);
 }
+.news-list > .news-entry:first-child { padding-top: 0; }
 .news-list-compact .news-entry { padding-top: 0; }
+.news-list-compact .news-entry + .news-entry { padding-top: 18px; }
 .news-date { font: italic 400 1rem/1.5rem var(--font-body); color: var(--color-text-secondary); }
 .news-meta { font: var(--type-meta); color: var(--color-text-secondary); }
 .news-category { font-weight: 600; }
@@ -523,8 +626,14 @@ main:focus { outline: none; }
   .article-body .prose > * + * { margin-top: 24px; }
 }
 
+/* Homepage: news beside the students callout from 960px. */
+.section > .wrap.news-and-callout { display: grid; gap: var(--bp-section-y); align-items: start; }
+.home-news { display: flex; flex-direction: column; gap: var(--bp-stack); align-items: flex-start; }
+@media (min-width: 60em) {
+  .section > .wrap.news-and-callout { grid-template-columns: minmax(0, 1fr) 400px; column-gap: 64px; }
+}
+
 /* Callout (maroon, students) */
-.section-callout { padding-top: 0; }
 .callout {
   width: 100%;
   background: var(--maroon);
@@ -611,7 +720,7 @@ main:focus { outline: none; }
   :focus-visible, a:focus-visible { outline: 3px solid Highlight; outline-offset: 2px; box-shadow: none; }
   .nav-link:focus-visible, .menu-button:focus-visible { outline-offset: -3px; box-shadow: none; }
   .nav-link[aria-current="page"] { border-color: Highlight; }
-  .tag, .card, .review-flag { border-color: CanvasText; }
+  .card, .review-flag { border-color: CanvasText; }
   .menu-button { border: 1px solid ButtonText; }
 }
 @media (prefers-reduced-motion: reduce) {

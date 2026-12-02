@@ -8,7 +8,8 @@
 {%- if site.preview_mode and email == nil -%}{%- assign email = site.preview.people[person.id].email -%}{%- endif -%}
 <article class="card contact-card" aria-labelledby="contact-{{ person.id }}">
   <h3 class="contact-name" id="contact-{{ person.id }}">{{ person.name }}</h3>
-  <p class="meta-line">{{ person.role }}</p>
+  {%- assign area = site.data.research | where: "id", person.area | first %}
+  <p class="meta-line">{{ person.role }}{% if area %} · {{ area.title }}{% endif %}</p>
   <ul class="link-rows">
     {%- if email and email != "" %}
     <li><a href="mailto:{{ email }}">{{ email }}</a></li>

@@ -1,0 +1,9 @@
+{%- comment -%} Research question callout (gold rule). Parameter: project. {%- endcomment -%}
+<div class="project-question">
+  <p class="label">{{ include.project.question_label | default: "Research question" }}</p>
+  {%- if include.project.question_is_quote %}
+  <blockquote{% if include.project.question_source %} cite="{{ include.project.question_source }}"{% endif %}><p>“{{ include.project.question }}”</p></blockquote>
+  {%- else %}
+  <p class="question">{{ include.project.question }}</p>
+  {%- endif %}
+</div>

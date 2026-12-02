@@ -1,12 +1,14 @@
 {%- comment -%}
   "On this page" links. Parameter: links, a list of {title, id}.
+  Parameter title_field: the field holding each link's text (default "title").
   Parameter class: extra class names (for example "phone-only").
 {%- endcomment -%}
 <nav class="jump-links {{ include.class }}" aria-label="On this page">
   <p class="jump-links-label" aria-hidden="true">On this page</p>
   <ul>
     {%- for link in include.links %}
-    <li><a class="jump-link" href="#{{ link.id }}"><span>{{ link.title }}</span>{% include icon.html name="chevron-down" %}</a></li>
+    {%- assign field = include.title_field | default: "title" %}
+    <li><a class="jump-link" href="#{{ link.id }}"><span>{{ link[field] }}</span>{% include icon.html name="chevron-down" %}</a></li>
     {%- endfor %}
   </ul>
 </nav>
