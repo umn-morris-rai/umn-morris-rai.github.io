@@ -143,7 +143,7 @@
           approved: true
         - label: Watch demonstration
           url: https://mdcollier.github.io/humebot-site/demo.html#reading-desk-film
-          note: Recorded, captioned film, 4 minutes 44 seconds. The demonstration uses an illustrative course and student contributions. The HumeBot explanation is a recorded research example rather than a live response.
+          note: Recorded, captioned film, 4 minutes 50 seconds. The demonstration follows a student preparing for a philosophy class and illustrates how the Modern Philosophy Reading Desk integrates AI into philosophical reading, questioning, discussion and reflection while preserving independent judgment and intellectual ownership.
           approved: true
 
     - id: historical-libraries
