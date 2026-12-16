@@ -1,0 +1,17 @@
+{%- comment -%}
+  A Service and Engagement initiative's approved links. Parameters: initiative; compact (homepage).
+  Styled like the project links (resource-links.html), but the label's last word is kept on one line
+  with the chevron, because these labels are longer. The accessible name adds the initiative's name
+  ("Explore student research opportunities: AI & Campus Governance").
+{%- endcomment -%}
+{%- assign initiative = include.initiative -%}
+{%- assign shown_links = initiative.links | where: "approved", true -%}
+{%- if shown_links and shown_links.size > 0 %}
+<ul class="resource-links{% if include.compact %} resource-links-compact{% endif %}">
+  {%- for link in shown_links %}{% if link.url and link.url != "" %}
+  {%- assign words = link.label | split: " " -%}
+  {%- assign leading = words.size | minus: 1 %}
+  <li><a class="emphasis-link" href="{{ link.url }}">{% for word in words limit: leading %}{{ word | escape }} {% endfor %}<span class="nowrap">{{ words.last | escape }}<span class="visually-hidden">: {{ initiative.name | escape }}</span>{% include icon.html name="chevron-right" %}</span></a></li>
+  {%- endif %}{% endfor %}
+</ul>
+{%- endif %}

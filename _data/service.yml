@@ -1,0 +1,31 @@
+# Service and Engagement (homepage section and Projects page).
+# Initiatives appear in the order listed; only those with publish: true appear.
+# Initiative fields:
+#   id:          anchor on the Projects page
+#   name, subtitle
+#   lead_text:   shown under the name
+#   paragraphs:  the description; the homepage card shows the first paragraph, the Projects page all
+#   links:       list of { label, url, approved }; shown only when approved: true. The label is the
+#                visible text; the initiative's name is added for screen readers (no notes)
+
+title: Service and Engagement
+id: service-engagement
+
+initiatives:
+  - id: campus-governance
+    publish: true
+    name: AI & Campus Governance
+    subtitle: Responsible AI and the Future of Shared Governance at Public Liberal Arts Colleges
+    lead_text: Led by Mark Collier
+    paragraphs:
+      - >-
+        An undergraduate research initiative combining responsible AI-assisted scholarship,
+        comparative institutional studies, and experimental software development.
+      - >-
+        Students are invited to develop transferable intellectual and practical skills while
+        investigating how artificial intelligence might support effective shared governance at
+        Morris and other public liberal arts colleges.
+    links:
+      - label: Explore student research opportunities
+        url: https://mdcollier.github.io/campus-governance/
+        approved: true

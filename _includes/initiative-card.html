@@ -1,0 +1,26 @@
+{%- comment -%}
+  Service and Engagement initiative on the Projects page. Parameter: initiative, an entry from
+  _data/service.yml. Simpler than the research project card: name, subtitle and lead; link;
+  description. It shares the project card's layout, so from 960px the link sits in the right-hand
+  column, as the research projects' links do.
+{%- endcomment -%}
+{%- assign initiative = include.initiative -%}
+<article class="card project-card initiative-card" id="{{ initiative.id }}" aria-labelledby="{{ initiative.id }}-name" tabindex="-1">
+  <div class="project-head">
+    <h3 id="{{ initiative.id }}-name">{{ initiative.name | escape }}</h3>
+    {%- if initiative.subtitle %}
+    <p class="initiative-subtitle">{{ initiative.subtitle | escape }}</p>
+    {%- endif %}
+    {%- if initiative.lead_text %}
+    <p class="project-meta">{{ initiative.lead_text | escape }}</p>
+    {%- endif %}
+  </div>
+  <div class="project-aside">
+    {% include initiative-links.html initiative=initiative %}
+  </div>
+  <div class="project-body">
+    {%- for para in initiative.paragraphs %}
+    <p{% if forloop.first %} class="project-lede"{% endif %}>{{ para | escape }}</p>
+    {%- endfor %}
+  </div>
+</article>
