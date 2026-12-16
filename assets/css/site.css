@@ -521,12 +521,10 @@ figcaption .credit { display: block; margin-top: 4px; font-size: 0.875rem; line-
   .project-lede { font: 400 1.25rem/1.875rem var(--font-body); }
 }
 
-/* Service and Engagement initiatives: a subtitle line; on the homepage a short card with the
-   project teasers' quiet top rule; on the Projects page the project card's layout (see above). */
+/* Service and Engagement initiatives (homepage and Projects page): the project card's layout (see
+   above), with a subtitle line. */
 .initiative-subtitle { font-style: italic; color: var(--color-text-secondary); }
 .initiative-card .initiative-subtitle { font-size: 1.125rem; line-height: 1.75rem; }
-.initiative-teaser { gap: 6px; border-top: 1px solid var(--color-border); }
-.initiative-teaser .meta-line { margin-bottom: 4px; }
 
 /* Homepage: selected research projects, grouped by research area. */
 .teaser-group { display: flex; flex-direction: column; gap: 12px; width: 100%; }

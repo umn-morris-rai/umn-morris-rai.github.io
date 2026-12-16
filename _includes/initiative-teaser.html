@@ -1,17 +1,25 @@
 {%- comment -%}
-  Short Service and Engagement card (homepage). Parameter: initiative, an entry from
-  _data/service.yml. Order: name (linking to the initiative on the Projects page), subtitle, lead,
-  the first paragraph of the description, links.
+  Service and Engagement initiative on the homepage: a full-width card with the Projects page card's
+  layout and styles (initiative-card.html), but shorter. Parameter: initiative, an entry from
+  _data/service.yml. Order: name (linking to the initiative on the Projects page), subtitle and lead;
+  the first paragraph of the description; links. From 960px the links sit in the right-hand column;
+  on smaller screens they follow the description.
 {%- endcomment -%}
 {%- assign initiative = include.initiative -%}
-<article class="card initiative-teaser" aria-labelledby="home-{{ initiative.id }}">
-  <h3 class="teaser-name" id="home-{{ initiative.id }}"><a href="{{ '/projects/' | relative_url }}#{{ initiative.id }}">{{ initiative.name | escape }}</a></h3>
-  {%- if initiative.subtitle %}
-  <p class="initiative-subtitle">{{ initiative.subtitle | escape }}</p>
-  {%- endif %}
-  {%- if initiative.lead_text %}
-  <p class="meta-line">{{ initiative.lead_text | escape }}</p>
-  {%- endif %}
-  <p class="teaser-summary">{{ initiative.paragraphs.first | escape }}</p>
-  {% include initiative-links.html initiative=initiative compact=true %}
+<article class="card project-card initiative-card" aria-labelledby="home-{{ initiative.id }}">
+  <div class="project-head">
+    <h3 id="home-{{ initiative.id }}"><a href="{{ '/projects/' | relative_url }}#{{ initiative.id }}">{{ initiative.name | escape }}</a></h3>
+    {%- if initiative.subtitle %}
+    <p class="initiative-subtitle">{{ initiative.subtitle | escape }}</p>
+    {%- endif %}
+    {%- if initiative.lead_text %}
+    <p class="project-meta">{{ initiative.lead_text | escape }}</p>
+    {%- endif %}
+  </div>
+  <div class="project-body">
+    <p class="project-lede">{{ initiative.paragraphs.first | escape }}</p>
+  </div>
+  <div class="project-aside">
+    {% include initiative-links.html initiative=initiative %}
+  </div>
 </article>
