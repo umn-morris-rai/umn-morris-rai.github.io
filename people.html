@@ -5,7 +5,7 @@ permalink: /people/
 description: The co-directors of the UMN-Morris Responsible AI Lab.
 ---
 {%- assign directors = site.data.people | where: "group", "co-director" | where: "publish", true -%}
-{% include page-intro.html lead="The lab is led by two co-directors, one for each of its research areas." %}
+{% include page-intro.html %}
 
 <div class="wrap jump-wrap">
   {% include jump-links.html links=directors title_field="name" %}

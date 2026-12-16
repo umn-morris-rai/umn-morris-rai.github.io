@@ -5,7 +5,8 @@
 # - group: co-director | student | collaborator
 #   (students and collaborators appear only when show_students is true in _config.yml)
 # - Leave out any field you do not want shown. Never type "TBD" or a placeholder.
-# - area: the research area the person leads (an id from _data/research.yml); shown with its description.
+# - area: the research area the person leads (an id from _data/research.yml); shown with its description
+#   unless area_description: false.
 # - program_groups: the person's projects in headed groups (for example Research, Teaching, Service).
 #   Each item names a project (an id from _data/research.yml) or an initiative (an id from
 #   _data/service.yml) and gives text, a sentence or two for the People page. The name links to the
@@ -19,9 +20,11 @@
   title: Professor of Philosophy
   role: Co-director
   area: education
+  area_description: false
+  # profile_email appears on the People page only; email would also appear on Get involved.
+  profile_email: mcollier@morris.umn.edu
   interests:
     - Artificial intelligence, critical thinking, and student learning
-    - AI-assisted philosophical scholarship
     - Philosophy of artificial intelligence
     - David Hume and early modern philosophy
   bio: |

@@ -1,7 +1,8 @@
 {%- comment -%}
   Faculty profile on the People page. Parameter: person, an entry from _data/people.yml.
   Identity column: photograph (only if photo is set and authorized), name, title, role, research area
-  (with its description), contact links. Detail column, when the person has any: research interests,
+  (with its description, unless the person's entry has area_description: false), contact links (the
+  directory profile, then profile_email or email). Detail column, when the person has any: research interests,
   biography, projects in headed groups (each name linked to its entry on the Projects page, with a short
   description), closing paragraph.
   Without detail, the profile is a single compact row, so short and long profiles both fit the page.
@@ -14,7 +15,7 @@
 {%- if site.preview_mode -%}{%- assign proposed = site.preview.people[person.id] -%}{%- endif -%}
 {%- assign interests = person.interests | default: proposed.interests -%}
 {%- assign bio = person.bio | default: proposed.bio -%}
-{%- assign email = person.email | default: proposed.email -%}
+{%- assign email = person.profile_email | default: person.email | default: proposed.email -%}
 {%- assign area = site.data.research | where: "id", person.area | first -%}
 {%- assign has_detail = false -%}
 {%- if interests.size > 0 or bio or person.program_groups.size > 0 -%}{%- assign has_detail = true -%}{%- endif -%}
@@ -36,7 +37,9 @@
     <div class="profile-area">
       <p class="label">Research area</p>
       <p><a href="{{ '/projects/' | relative_url }}#{{ area.id }}">{{ area.title }}</a></p>
+      {%- unless person.area_description == false %}
       <p class="meta-line">{{ area.description }}</p>
+      {%- endunless %}
     </div>
     {%- endif %}
     {%- if person.links or email %}
@@ -45,7 +48,8 @@
       <li><a href="{{ link.url }}">{{ link.label }}<span class="visually-hidden">: {{ person.name }}</span></a></li>
       {%- endif %}{% endfor %}
       {%- if email and email != "" %}
-      <li><a href="mailto:{{ email }}">{{ email }}</a></li>
+      {%- comment -%} Break opportunities after "@" and before each dot, so a long address can wrap at large text sizes. {%- endcomment %}
+      <li><a href="mailto:{{ email }}">{{ email | replace: "@", "@<wbr>" | replace: ".", "<wbr>." }}</a></li>
       {%- endif %}
     </ul>
     {%- endif %}
