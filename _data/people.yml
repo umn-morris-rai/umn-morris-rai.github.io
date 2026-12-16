@@ -6,8 +6,10 @@
 #   (students and collaborators appear only when show_students is true in _config.yml)
 # - Leave out any field you do not want shown. Never type "TBD" or a placeholder.
 # - area: the research area the person leads (an id from _data/research.yml); shown with its description.
-# - program: project ids from _data/research.yml; the People page shows each one's name, status and
-#   research question from there.
+# - program_groups: the person's projects in headed groups (for example Research, Teaching, Service).
+#   Each item names a project (an id from _data/research.yml) or an initiative (an id from
+#   _data/service.yml) and gives text, a sentence or two for the People page. The name links to the
+#   entry on the Projects page; only published projects and initiatives appear.
 # - photo / photo_alt: only with the person's authorization; a 240 x 300 image in assets/images/people/.
 
 - id: collier
@@ -18,15 +20,29 @@
   role: Co-director
   area: education
   interests:
-    - The impact of artificial intelligence on critical thinking and other student learning outcomes
-    - AI-assisted scholarship in the history of philosophy
+    - Artificial intelligence, critical thinking, and student learning
+    - AI-assisted philosophical scholarship
+    - Philosophy of artificial intelligence
     - David Hume and early modern philosophy
   bio: |
-    Mark Collier is Professor of Philosophy at the University of Minnesota Morris, with a Ph.D. in Cognitive Science and Philosophy. His current research examines the impact of artificial intelligence on critical thinking and other learning outcomes, as well as the methodological challenges and opportunities of AI-assisted scholarship.
-  program_heading: Projects
-  program: [glass-box, reading-desk, historical-libraries]
-  closing: |
-    Across these projects, Collier investigates how artificial intelligence can contribute to education and scholarship while preserving independent judgment, intellectual rigor, and accountability to evidence.
+    Mark Collier is Professor of Philosophy at the University of Minnesota Morris, with a Ph.D. in Cognitive Science and Philosophy. His work explores how artificial intelligence can extend human intellectual capabilities while preserving independent judgment, intellectual rigor, and accountability to evidence.
+  # The groups describe the primary purpose of each of Mark's activities; they do not change the
+  # lab's research areas or how projects are classified elsewhere on the site.
+  program_groups:
+    - heading: Research
+      items:
+        - project: glass-box
+          text: Investigating the effects of AI-assisted instruction on critical thinking, independent reasoning, and other student learning outcomes.
+        - project: historical-libraries
+          text: Pursuing discoveries in the history of philosophy while developing and evaluating responsible methods of AI-assisted scholarship.
+    - heading: Teaching
+      items:
+        - project: reading-desk
+          text: Developing an AI-assisted learning environment that supports engagement with primary philosophical texts, independent interpretation, and student-directed inquiry.
+    - heading: Service
+      items:
+        - initiative: campus-governance
+          text: Creating undergraduate research opportunities that combine responsible AI-assisted inquiry, comparative institutional studies, and experimental software development in service of the academic community.
   links:
     - label: Morris directory profile
       url: https://morris.umn.edu/directory/mark-collier

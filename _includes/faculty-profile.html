@@ -2,7 +2,8 @@
   Faculty profile on the People page. Parameter: person, an entry from _data/people.yml.
   Identity column: photograph (only if photo is set and authorized), name, title, role, research area
   (with its description), contact links. Detail column, when the person has any: research interests,
-  biography, projects (name, linked to the project's own website, and a short description), closing paragraph.
+  biography, projects in headed groups (each name linked to its entry on the Projects page, with a short
+  description), closing paragraph.
   Without detail, the profile is a single compact row, so short and long profiles both fit the page.
   Optional parts appear only when the data has a value; nothing is shown for missing values.
   In the private preview, proposed wording from the preview settings fills empty fields and
@@ -16,7 +17,7 @@
 {%- assign email = person.email | default: proposed.email -%}
 {%- assign area = site.data.research | where: "id", person.area | first -%}
 {%- assign has_detail = false -%}
-{%- if interests.size > 0 or bio or person.program.size > 0 -%}{%- assign has_detail = true -%}{%- endif -%}
+{%- if interests.size > 0 or bio or person.program_groups.size > 0 -%}{%- assign has_detail = true -%}{%- endif -%}
 <article class="card profile{% if has_detail %} has-detail{% endif %}" id="{{ person.id }}" aria-labelledby="{{ person.id }}-name" tabindex="-1">
   <div class="profile-identity">
     {%- if person.photo %}
@@ -67,25 +68,30 @@
     {%- if bio %}
     <div class="prose">{{ bio | markdownify }}</div>
     {%- endif %}
-    {%- if person.program and person.program.size > 0 %}
+    {%- for group in person.program_groups %}
     <div class="profile-program">
-      <h4 class="label">{{ person.program_heading | default: "Projects" }}</h4>
+      <h4 class="label">{{ group.heading }}</h4>
       <ul class="program-list">
-      {%- for project_id in person.program %}
-        {%- for a in site.data.research %}
-          {%- assign project = a.projects | where: "id", project_id | first -%}
-          {%- if project and project.publish %}
-        {%- assign site_link = project.links | where: "approved", true | first %}
+      {%- for item in group.items %}
+        {%- assign entry = nil -%}
+        {%- if item.initiative -%}
+          {%- assign entry = site.data.service.initiatives | where: "id", item.initiative | where: "publish", true | first -%}
+        {%- else -%}
+          {%- for a in site.data.research -%}
+            {%- assign found = a.projects | where: "id", item.project | where: "publish", true | first -%}
+            {%- if found -%}{%- assign entry = found -%}{%- endif -%}
+          {%- endfor -%}
+        {%- endif -%}
+        {%- if entry %}
         <li class="ruled-item">
-          <h5>{% if site_link and site_link.url and site_link.url != "" %}<a href="{{ site_link.url }}">{{ project.name }}</a>{% else %}{{ project.name }}{% endif %}</h5>
-          <p>{{ project.people_summary | default: project.summary }}</p>
+          <h5><a href="{{ '/projects/' | relative_url }}#{{ entry.id }}">{{ entry.name | escape }}</a></h5>
+          <p>{{ item.text | default: entry.people_summary }}</p>
         </li>
-          {%- endif -%}
-        {%- endfor %}
+        {%- endif -%}
       {%- endfor %}
       </ul>
     </div>
-    {%- endif %}
+    {%- endfor %}
     {%- if person.closing %}
     <div class="prose">{{ person.closing | markdownify }}</div>
     {%- endif %}
