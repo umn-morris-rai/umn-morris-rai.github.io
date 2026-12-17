@@ -5,6 +5,9 @@
   card, the grouped project index, faculty profiles in rows, and shared figure and link components;
   and Stage 2.1: quieter status labels, larger section headings, moderated vertical spacing, a
   project card whose two columns run independently, and homepage cards aligned row by row.
+  Typography refinement (17 December 2026): every Hanken Grotesk heading uses one weight (600), so
+  smaller headings are no heavier than larger ones; the Service and Engagement subtitle is upright
+  body text; the homepage initiative card's description is body text.
   Sections: 1 fonts, 2 tokens, 3 base, 4 layout, 5 header and navigation, 6 components,
   7 pages, 8 footer, 9 review notes, 10 user preferences (forced colors, reduced motion, print).
   Sizes are in rem (1rem = 16px at the browser's default text size) so that text grows with the
@@ -66,7 +69,7 @@
   --type-h1: 600 1.75rem/2.25rem var(--font-heading);        /* 28/36 */
   --type-h2: 600 1.4375rem/1.9375rem var(--font-heading);    /* 23/31 */
   --type-h3: 600 1.25rem/1.6875rem var(--font-heading);      /* 20/27 */
-  --type-h4: 700 1.125rem/1.5rem var(--font-heading);        /* 18/24 */
+  --type-h4: 600 1.125rem/1.5rem var(--font-heading);        /* 18/24 */
   --type-site-name: 600 1.375rem/1.625rem var(--font-heading); /* 22/26 */
   --type-intro: 400 1.125rem/1.75rem var(--font-body);       /* 18/28 */
   --type-body: 400 1rem/1.625rem var(--font-body);           /* 16/26 */
@@ -116,7 +119,7 @@
     --type-h1: 600 2.25rem/3rem var(--font-heading);         /* 36/48 */
     --type-h2: 600 2rem/2.625rem var(--font-heading);        /* 32/42 */
     --type-h3: 600 1.5rem/2rem var(--font-heading);          /* 24/32 */
-    --type-h4: 700 1.25rem/1.75rem var(--font-heading);      /* 20/28 */
+    --type-h4: 600 1.25rem/1.75rem var(--font-heading);      /* 20/28 */
     --type-intro: 400 1.375rem/2.0625rem var(--font-body);   /* 22/33 */
     --type-body: 400 1.125rem/1.6875rem var(--font-body);    /* 18/27 */
     --type-small: 400 1rem/1.5rem var(--font-body);          /* 16/24 */
@@ -523,8 +526,7 @@ figcaption .credit { display: block; margin-top: 4px; font-size: 0.875rem; line-
 
 /* Service and Engagement initiatives (homepage and Projects page): the project card's layout (see
    above), with a subtitle line. */
-.initiative-subtitle { font-style: italic; color: var(--color-text-secondary); }
-.initiative-card .initiative-subtitle { font-size: 1.125rem; line-height: 1.75rem; }
+.initiative-subtitle { color: var(--color-text-secondary); }
 
 /* Homepage: selected research projects, grouped by research area. */
 .teaser-group { display: flex; flex-direction: column; gap: 12px; width: 100%; }
@@ -688,9 +690,9 @@ figcaption .credit { display: block; margin-top: 4px; font-size: 0.875rem; line-
   font: var(--type-meta);
 }
 .footer-columns { display: flex; flex-direction: column; gap: 24px; }
-.footer-lab-name { font: 700 1.25rem/1.75rem var(--font-heading); }
+.footer-lab-name { font: 600 1.25rem/1.75rem var(--font-heading); }
 .footer-lab-text { color: var(--color-text-secondary); }
-.footer-heading { font: 700 1.25rem/1.75rem var(--font-heading); }
+.footer-heading { font: 600 1.25rem/1.75rem var(--font-heading); }
 .footer-contact { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
 .footer-contact .link-row { margin-block: -10px; }
 .footer-nav ul { list-style: none; display: flex; flex-direction: column; }

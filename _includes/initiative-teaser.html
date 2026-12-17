@@ -2,7 +2,7 @@
   Service and Engagement initiative on the homepage: a full-width card with the Projects page card's
   layout and styles (initiative-card.html), but shorter. Parameter: initiative, an entry from
   _data/service.yml. Order: name (linking to the initiative on the Projects page), subtitle and lead;
-  the first paragraph of the description; links. From 960px the links sit in the right-hand column;
+  the first paragraph of the description, as body text; links. From 960px the links sit in the right-hand column;
   on smaller screens they follow the description.
 {%- endcomment -%}
 {%- assign initiative = include.initiative -%}
@@ -17,7 +17,7 @@
     {%- endif %}
   </div>
   <div class="project-body">
-    <p class="project-lede">{{ initiative.paragraphs.first | escape }}</p>
+    <p>{{ initiative.paragraphs.first | escape }}</p>
   </div>
   <div class="project-aside">
     {% include initiative-links.html initiative=initiative %}
