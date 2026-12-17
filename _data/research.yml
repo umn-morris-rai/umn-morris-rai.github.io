@@ -102,12 +102,14 @@
       question: How can AI support philosophical reading and interpretation while preserving textual accuracy, interpretive accountability, and independent judgment?
       summary: The Modern Philosophy Reading Desk investigates the use of artificial intelligence in philosophical reading and interpretation, with particular attention to textual accuracy, interpretive reliability, critical thinking, and independent philosophical inquiry. The project extends the methodological foundations of HumeBot across six modern philosophers.
       description: |
-        The Modern Philosophy Reading Desk investigates how artificial intelligence can be incorporated into philosophical education while respecting the epistemic norms of philosophical inquiry. Focusing on primary texts by Hobbes, Locke, Berkeley, Hutcheson, Hume, and Mill, the project explores how AI can assist readers in reconstructing arguments, clarifying conceptual distinctions, examining competing interpretations, and developing their own philosophical questions and judgments.
+        The Modern Philosophy Reading Desk is an implemented instructional environment for studying the primary texts of modern philosophy. Informed by the complementary computational and scholarly research of HumeBot, it is designed to support students in annotating texts, reconstructing arguments, examining philosophical interpretations, and developing questions of their own.
 
-        Its approach to responsible AI is organized around four principles: student agency, transparency and accountability, contestability, and intellectual ownership. The environment begins with primary texts rather than a chatbot; AI-generated explanations are grounded in evidence that readers can examine and remain open to criticism and disagreement; and students develop questions, arguments, and judgments of their own.
+        Its approach to responsible AI is organized around four principles: student agency, transparency and accountability, contestability, and intellectual ownership.
 
-        A central methodological concern is the distinction between textual accuracy and interpretive reliability: an AI-generated explanation may cite genuine passages without adequately representing an author's arguments or position. The project therefore treats verifying textual evidence, evaluating philosophical interpretations, and establishing educational benefits as separate questions. Whether AI-assisted reading contributes to philosophical understanding, critical thinking, and independent inquiry remains an open question.
-      status_note: "The Reading Desk's reading and teaching environment, with its infrastructure for AI answering, has been implemented and tested as software using a demonstration course. Mark Collier plans to introduce the Modern Philosophy Reading Desk in Spring 2027 at the University of Minnesota Morris, in Philosophy 3151: History of Modern Philosophy. HumeBot's research on AI-generated philosophical explanations continues. Live AI answering for students awaits an institutionally approved model and service and the instructor's acceptance, and is not yet active; whether the environment helps students learn remains an open question."
+        AI-generated explanations are presented alongside their supporting textual evidence. The student is given an interpretation to examine, rather than simply an answer to accept.
+
+        The project distinguishes textual accuracy from interpretive reliability and educational effectiveness. Accurate citations do not guarantee sound philosophical interpretations, and reliable interpretations do not necessarily produce better learning outcomes.
+      status_note: "The Reading Desk, including its infrastructure for AI answering, has been implemented and tested as software; no student has yet used it. Mark Collier plans to introduce it in Spring 2027 in Philosophy 3151: History of Modern Philosophy, subject to University authorization. Live AI answering is not yet active: it awaits a University-approved AI model and service and the course instructor's acceptance, reading by reading. The interpretive reliability of AI explanations has not been established, and educational effectiveness remains an open question."
       teaser:
         image: /assets/images/reading-desk/rd-explanation-evidence
         width: 760
@@ -115,18 +117,10 @@
         position: top
         alt: "A recorded HumeBot explanation, sentence by sentence, beside the words of Hume's Enquiry that its first sentence cites."
         caption: Development application, illustrative course; a recorded research example.
-      # Screenshots from the project website's refresh of 16 December 2026 (publish with or after that refresh).
+      # Screenshots from the project website as published on 17 December 2026 (rd-note-ehu-2-8.jpg and
+      # rd-statement-evidence.png, resized). The student's reading comes first, then the AI explanation.
       # image: path without extension; .webp and .jpg exist at 480 and 760 pixels wide.
       figures:
-        - image: /assets/images/reading-desk/rd-explanation-evidence
-          width: 760
-          height: 375
-          alt: "The Reading Desk showing a recorded HumeBot answer to a question about Hume's missing shade of blue, sentence by sentence. Beside its first sentence, the textual support from section II of Hume's Enquiry, with the notice: The cited words have been checked against the course text. You must decide whether they support this interpretation."
-          caption: "A recorded HumeBot explanation beside its textual evidence: the cited words have been checked against the course text, and the reader decides whether they support the interpretation. A recorded research example, not a live response."
-          label: HumeBot explanation and its textual evidence
-          large: /assets/images/reading-desk/rd-explanation-evidence-large.jpg
-          large_width: 1400
-          large_height: 691
         - image: /assets/images/reading-desk/rd-reader-note
           width: 760
           height: 428
@@ -136,14 +130,23 @@
           large: /assets/images/reading-desk/rd-reader-note-large.jpg
           large_width: 1400
           large_height: 788
-      figures_note: Screenshots of the development application, from the project website. They show an illustrative demonstration course and illustrative student contributions.
+        - image: /assets/images/reading-desk/rd-explanation-evidence
+          width: 760
+          height: 375
+          alt: "The Reading Desk showing a recorded HumeBot answer to a question about Hume's missing shade of blue, sentence by sentence. Beside its first sentence, the textual support from section II of Hume's Enquiry, with the notice: The cited words have been checked against the course text. You must decide whether they support this interpretation."
+          caption: "Then AI assistance: a HumeBot explanation beside the words of Hume it cites, for the reader to evaluate. A recorded research answer, not a live response."
+          label: HumeBot explanation and its textual evidence
+          large: /assets/images/reading-desk/rd-explanation-evidence-large.jpg
+          large_width: 1400
+          large_height: 691
+      figures_note: "Screenshots of the development application, from the project website: a demonstration course with illustrative student material, not classroom activity."
       links:
         - label: Project website
           url: https://mdcollier.github.io/humebot-site/
           approved: true
         - label: Watch demonstration
           url: https://mdcollier.github.io/humebot-site/demo.html#reading-desk-film
-          note: Recorded, captioned film, 4 minutes 50 seconds. The demonstration follows a student preparing for a philosophy class and illustrates how the Modern Philosophy Reading Desk integrates AI into philosophical reading, questioning, discussion and reflection while preserving independent judgment and intellectual ownership.
+          note: "Captioned film, 4 minutes 50 seconds: an illustrative student prepares for a class on Hume. Its HumeBot explanation is a recorded research answer, not a live response."
           approved: true
 
     - id: historical-libraries
