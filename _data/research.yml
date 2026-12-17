@@ -106,31 +106,31 @@
 
         Its approach to responsible AI is organized around four principles: student agency, transparency and accountability, contestability, and intellectual ownership. The environment begins with primary texts rather than a chatbot; AI-generated explanations are grounded in evidence that readers can examine and remain open to criticism and disagreement; and students develop questions, arguments, and judgments of their own.
 
-        A central methodological concern is the distinction between textual accuracy and interpretive reliability: an AI-generated explanation may cite genuine passages without adequately representing an author's arguments or position. The project therefore treats verifying textual evidence, evaluating philosophical interpretations, and establishing educational benefits as separate questions. Whether AI-assisted reading contributes to philosophical understanding, critical thinking, and independent inquiry remains an open research question.
-      status_note: "The Reading Desk's reading and teaching environment has been implemented and tested as software using a demonstration course. Mark Collier plans to introduce the Modern Philosophy Reading Desk in Spring 2027 at the University of Minnesota Morris, in Philosophy 3151: History of Modern Philosophy. Research continues on AI-generated philosophical explanations and the educational role of the integrated environment. Classroom deployment and AI answering remain subject to the necessary institutional approvals and scholarly qualification. No philosopher-specific answering system has yet been qualified and authorized for classroom use, and the environment's educational effectiveness has not yet been studied."
+        A central methodological concern is the distinction between textual accuracy and interpretive reliability: an AI-generated explanation may cite genuine passages without adequately representing an author's arguments or position. The project therefore treats verifying textual evidence, evaluating philosophical interpretations, and establishing educational benefits as separate questions. Whether AI-assisted reading contributes to philosophical understanding, critical thinking, and independent inquiry remains an open question.
+      status_note: "The Reading Desk's reading and teaching environment, with its infrastructure for AI answering, has been implemented and tested as software using a demonstration course. Mark Collier plans to introduce the Modern Philosophy Reading Desk in Spring 2027 at the University of Minnesota Morris, in Philosophy 3151: History of Modern Philosophy. HumeBot's research on AI-generated philosophical explanations continues. Live AI answering for students awaits an institutionally approved model and service and the instructor's acceptance, and is not yet active; whether the environment helps students learn remains an open question."
       teaser:
         image: /assets/images/reading-desk/rd-explanation-evidence
         width: 760
-        height: 591
+        height: 375
         position: top
-        alt: "A recorded HumeBot explanation, divided into cited sentences, beside the passage of Hume's Enquiry that it cites."
+        alt: "A recorded HumeBot explanation, sentence by sentence, beside the words of Hume's Enquiry that its first sentence cites."
         caption: Development application, illustrative course; a recorded research example.
-      # Screenshots from the project website (publication-approved; handoff of 1 December 2026).
+      # Screenshots from the project website's refresh of 16 December 2026 (publish with or after that refresh).
       # image: path without extension; .webp and .jpg exist at 480 and 760 pixels wide.
       figures:
         - image: /assets/images/reading-desk/rd-explanation-evidence
           width: 760
-          height: 591
-          alt: "The Reading Desk showing a recorded HumeBot answer to a question about Hume's claim that we have no idea of power. The answer is divided into numbered sentences, each with paragraph citations; beside it, the cited passage from section VII of Hume's Enquiry is shown with the cited words highlighted."
-          caption: "A recorded HumeBot explanation beside its textual evidence: each sentence's citations can be compared with Hume's text. A recorded research example, not a live response."
+          height: 375
+          alt: "The Reading Desk showing a recorded HumeBot answer to a question about Hume's missing shade of blue, sentence by sentence. Beside its first sentence, the textual support from section II of Hume's Enquiry, with the notice: The cited words have been checked against the course text. You must decide whether they support this interpretation."
+          caption: "A recorded HumeBot explanation beside its textual evidence: the cited words have been checked against the course text, and the reader decides whether they support the interpretation. A recorded research example, not a live response."
           label: HumeBot explanation and its textual evidence
           large: /assets/images/reading-desk/rd-explanation-evidence-large.jpg
           large_width: 1400
-          large_height: 1088
+          large_height: 691
         - image: /assets/images/reading-desk/rd-reader-note
           width: 760
           height: 428
-          alt: "The Reading Desk's reader showing a passage of Hume's Enquiry with a phrase highlighted, and a side panel with the reader's private note: “If Hume denies that we have an idea of power, how can he define a cause?”"
+          alt: "The Reading Desk's reader at a passage of Hume's Enquiry, with the words “I believe there are few but will be of opinion that he can” selected, and a side panel with the reader's private note: “If someone could imagine a shade they had never seen, wouldn't that be a counterexample to Hume's copy principle?”"
           caption: "Reading first: a private note on a passage of Hume's *Enquiry concerning Human Understanding*."
           label: private note on a passage of Hume's Enquiry
           large: /assets/images/reading-desk/rd-reader-note-large.jpg
