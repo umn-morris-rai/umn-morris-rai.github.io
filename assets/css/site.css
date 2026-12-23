@@ -42,9 +42,9 @@
   --color-text: var(--gray-darker);
   --color-text-secondary: var(--gray-dark);
   --color-link: var(--maroon);
-  --color-link-visited: var(--gray-dark);
+  --color-link-visited: var(--color-link);            /* visited links keep the link maroon */
   --color-link-on-brand: var(--gold-light);
-  --color-link-on-brand-visited: var(--gray-lighter);
+  --color-link-on-brand-visited: var(--color-link-on-brand); /* and stay light on maroon */
   --color-hover: rgba(51, 51, 51, 0.15);
   --color-active: var(--gray-light);
   --color-focus-highlight: var(--gold-focus);
