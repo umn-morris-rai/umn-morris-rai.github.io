@@ -49,7 +49,7 @@
       home_summary: An AI tutor designed to help students develop, defend, and revise their own ideas. We investigate when AI assistance strengthens critical thinking and when it undermines it.
       description: |
         The Glass Box AI Tutor helps students develop, defend, and revise their own answers to philosophical questions. Instructors determine when assistance is offered, what kind of feedback students receive, and how much intellectual work remains their responsibility. The project investigates how these design decisions affect independent reasoning and critical thinking.
-      status_note: A working research application, developed beyond its initial prototype; its educational effectiveness remains an open research question.
+      status_note: The Glass Box AI Tutor is a working research application. Its educational effectiveness remains an open research question.
       teaser:
         image: /assets/images/glass-box/gb-feedback
         width: 760
@@ -189,12 +189,12 @@
   # approved the wording.
   provisional_note: "Provisional wording from public University, NSF and Institute on the Environment records, awaiting Wenkai Guan's review."
   feature:
-    text: "Wenkai Guan studies the environmental costs of artificial intelligence: the energy, carbon and water that AI systems require. He leads a National Science Foundation project on sustainable generative AI and an Institute on the Environment project on the water use of AI data centers."
+    text: "Wenkai Guan studies the environmental costs of artificial intelligence, including energy consumption, carbon emissions, and water use. He leads a National Science Foundation project on sustainable generative AI and co-leads an Institute on the Environment project on the water use of AI data centers."
   summary: |
-    Wenkai Guan's research examines the environmental costs of artificial intelligence, from the energy and carbon of computing hardware to the water used by AI data centers. He currently leads two externally reviewed projects:
+    Wenkai Guan studies the environmental costs of artificial intelligence, including energy consumption, carbon emissions, and water use. His current funded research includes:
 
-    - **A Foundational Framework for Sustainable Generative AI Agents** (National Science Foundation, 2026–2028): methods for modeling and reducing the environmental impact of generative AI systems.
-    - **AI's Hidden Thirst** (University of Minnesota Institute on the Environment, 2026–2028): a decision-support tool for the water use of AI data centers, developed with the Freshwater Society.
+    - **A Foundational Framework for Sustainable Generative AI Agents** (National Science Foundation, 2026–2028). A project led by Wenkai Guan on methods for modeling and reducing the environmental impact of generative AI systems.
+    - **AI's Hidden Thirst** (University of Minnesota Institute on the Environment, 2026–2028). A project co-led by Wenkai Guan and Yang (Katie) Zhao to develop a decision-support tool for assessing the water demands and water-quality impacts of AI data centers, in collaboration with the Freshwater Society and the UMN Morris Clifford J. Benson Center for Community Partnerships.
   links:
     - label: NSF award
       url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2553490
