@@ -86,7 +86,7 @@
       home_summary: An environment for reading philosophical texts, reconstructing arguments, and exploring competing interpretations, with AI assistance that students can examine and challenge.
       description: |
         The Modern Philosophy Reading Desk is a custom-built environment for reading the primary texts of modern philosophy. Students annotate passages, reconstruct arguments, and develop questions of their own. When they consult AI, each explanation appears beside the words it cites, so students can check the evidence and decide for themselves whether the interpretation holds. Informed by the research of HumeBot, the project treats accurate citation, sound interpretation, and better learning as three different things.
-      status_note: Implemented and tested as software but not yet used by students; Mark Collier plans to introduce it in Philosophy 3151 in Spring 2027, subject to University authorization. Its educational effectiveness has not yet been established.
+      status_note: Implemented and tested as software but not yet used by students; Mark Collier plans to introduce it in Philosophy 3171 in Spring 2027, subject to University authorization. Its educational effectiveness has not yet been established.
       teaser:
         image: /assets/images/reading-desk/rd-reader-note
         width: 760
