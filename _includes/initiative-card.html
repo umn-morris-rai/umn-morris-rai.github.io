@@ -11,7 +11,9 @@
     {%- if initiative.subtitle %}
     <p class="initiative-subtitle">{{ initiative.subtitle | escape }}</p>
     {%- endif %}
-    {%- if initiative.lead_text %}
+    {%- comment -%} Omitted when the section header already says "Led by" the same person. {%- endcomment -%}
+    {%- assign section_lead_text = "Led by " | append: include.section_lead -%}
+    {%- if initiative.lead_text and initiative.lead_text != section_lead_text %}
     <p class="project-meta">{{ initiative.lead_text | escape }}</p>
     {%- endif %}
   </div>

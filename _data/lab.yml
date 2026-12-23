@@ -8,7 +8,7 @@ mission: >-
   outcomes, and the responsible use of AI in scholarly inquiry.
 
 # "At Morris, and across the University" (homepage). Markdown: [link text](address).
-at_morris_heading: At Morris, and across the University
+at_morris_heading: At Morris and across the University
 at_morris: >-
   More than 60% of the electricity used on the Morris campus is produced on-site, mainly by wind
   turbines with some solar panels, which makes Morris a natural home for research on sustainable
@@ -17,6 +17,6 @@ at_morris: >-
 
 students_callout:
   title: "Students: interested in AI research?"
-  text: Students from any major are welcome.
+  text: Students from any major are welcome, and no previous research experience is expected.
   link_text: Find out how to get involved
   link: /join/

@@ -10,6 +10,8 @@
 
 title: Service and Engagement
 id: service-engagement
+# Section leadership, shown on the Projects page like the research areas'.
+lead: Mark Collier
 
 initiatives:
   - id: campus-governance
@@ -19,12 +21,10 @@ initiatives:
     lead_text: Led by Mark Collier
     paragraphs:
       - >-
-        An undergraduate research initiative combining responsible AI-assisted scholarship,
-        comparative institutional studies, and experimental software development.
-      - >-
-        Students are invited to develop transferable intellectual and practical skills while
-        investigating how artificial intelligence might support effective shared governance at
-        Morris and other public liberal arts colleges.
+        An undergraduate research initiative on how artificial intelligence might support effective
+        shared governance at Morris and other public liberal arts colleges, combining responsible
+        AI-assisted scholarship, comparative institutional studies, and experimental software
+        development.
     links:
       - label: Explore student research opportunities
         url: https://mdcollier.github.io/campus-governance/

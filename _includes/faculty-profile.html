@@ -18,7 +18,7 @@
 {%- assign email = person.profile_email | default: person.email | default: proposed.email -%}
 {%- assign area = site.data.research | where: "id", person.area | first -%}
 {%- assign has_detail = false -%}
-{%- if interests.size > 0 or bio or person.program_groups.size > 0 -%}{%- assign has_detail = true -%}{%- endif -%}
+{%- if interests.size > 0 or bio or person.projects.size > 0 -%}{%- assign has_detail = true -%}{%- endif -%}
 <article class="card profile{% if has_detail %} has-detail{% endif %}" id="{{ person.id }}" aria-labelledby="{{ person.id }}-name" tabindex="-1">
   <div class="profile-identity">
     {%- if person.photo %}
@@ -29,19 +29,11 @@
       {%- if person.title %}
       <p class="profile-title">{{ person.title }}</p>
       {%- endif %}
-      {%- if person.role %}
-      <p class="meta-line">{{ person.role }}</p>
+      {%- assign shown_role = person.people_role | default: person.role -%}
+      {%- if shown_role %}
+      <p class="profile-role">{{ shown_role }}</p>
       {%- endif %}
     </div>
-    {%- if area %}
-    <div class="profile-area">
-      <p class="label">Research area</p>
-      <p><a href="{{ '/projects/' | relative_url }}#{{ area.id }}">{{ area.title }}</a></p>
-      {%- unless person.area_description == false %}
-      <p class="meta-line">{{ area.description }}</p>
-      {%- endunless %}
-    </div>
-    {%- endif %}
     {%- if person.links or email %}
     <ul class="link-rows">
       {%- for link in person.links %}{% if link.url and link.url != "" %}
@@ -69,16 +61,19 @@
       </ul>
     </div>
     {%- endif %}
+    {% include review-flag.html text=person.provisional_note %}
     {%- if bio %}
     <div class="prose">{{ bio | markdownify }}</div>
     {%- endif %}
-    {%- for group in person.program_groups %}
-    <div class="profile-program">
-      <h4 class="label">{{ group.heading }}</h4>
-      <ul class="program-list">
-      {%- for item in group.items %}
+    {%- if person.projects and person.projects.size > 0 %}
+    <div class="profile-projects">
+      <h4 class="label" id="{{ person.id }}-projects">Projects</h4>
+      <ul class="project-links" aria-labelledby="{{ person.id }}-projects">
+      {%- for item in person.projects %}
         {%- assign entry = nil -%}
-        {%- if item.initiative -%}
+        {%- if item.area -%}
+          {%- assign entry = site.data.research | where: "id", item.area | first -%}
+        {%- elsif item.initiative -%}
           {%- assign entry = site.data.service.initiatives | where: "id", item.initiative | where: "publish", true | first -%}
         {%- else -%}
           {%- for a in site.data.research -%}
@@ -87,15 +82,12 @@
           {%- endfor -%}
         {%- endif -%}
         {%- if entry %}
-        <li class="ruled-item">
-          <h5><a href="{{ '/projects/' | relative_url }}#{{ entry.id }}">{{ entry.name | escape }}</a></h5>
-          <p>{{ item.text | default: entry.people_summary }}</p>
-        </li>
+        <li><a href="{{ '/projects/' | relative_url }}#{{ entry.id }}">{{ entry.name | default: entry.title | escape }}</a></li>
         {%- endif -%}
       {%- endfor %}
       </ul>
     </div>
-    {%- endfor %}
+    {%- endif %}
     {%- if person.closing %}
     <div class="prose">{{ person.closing | markdownify }}</div>
     {%- endif %}

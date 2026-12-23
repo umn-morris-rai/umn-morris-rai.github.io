@@ -6,6 +6,7 @@
 {%- endcomment -%}
 {%- assign project = include.project -%}
 {%- assign shown_links = project.links | where: "approved", true -%}
+{%- if include.limit %}{%- assign shown_links = shown_links | slice: 0, include.limit -%}{% endif -%}
 {%- if shown_links and shown_links.size > 0 %}
 <ul class="resource-links{% if include.compact %} resource-links-compact{% endif %}">
   {%- for link in shown_links %}{% if link.url and link.url != "" %}

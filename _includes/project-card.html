@@ -13,7 +13,18 @@
 <article class="card project-card" id="{{ project.id }}" aria-labelledby="{{ project.id }}-name" tabindex="-1">
   <div class="project-head">
     <h3 id="{{ project.id }}-name">{{ project.name }}</h3>
-    <p class="project-meta">{% if project.lead_text %}{{ project.lead_text }}{% endif %}{% if project.lead_text and project.status %}<span class="meta-sep" aria-hidden="true"> · </span>{% endif %}{% include status-label.html status=project.status %}</p>
+    {%- comment -%} Optional subtitle, reusing the Service and Engagement subtitle style. {%- endcomment -%}
+    {%- if project.subtitle %}
+    <p class="initiative-subtitle">{{ project.subtitle | escape }}</p>
+    {%- endif %}
+    {%- comment -%} The card omits "Led by …" when the section header already names the same lead. {%- endcomment -%}
+    {%- assign card_lead = project.lead_text -%}
+    {%- if include.section_lead -%}
+      {%- assign section_lead_text = "Led by " | append: include.section_lead -%}
+      {%- assign lead_start = card_lead | slice: 0, section_lead_text.size -%}
+      {%- if lead_start == section_lead_text -%}{%- assign card_lead = nil -%}{%- endif -%}
+    {%- endif %}
+    <p class="project-meta">{% if card_lead %}{{ card_lead }}{% endif %}{% if card_lead and project.status %}<span class="meta-sep" aria-hidden="true"> · </span>{% endif %}{% include status-label.html status=project.status %}</p>
     {%- if project.question %}
     {% include question.html project=project %}
     {%- endif %}
@@ -51,18 +62,23 @@
     {%- endif %}
     {%- endfor %}
     {%- if project.status_note %}
-    <p class="status-note"><span class="status-note-label">Status.</span> {{ project.status_note }}</p>
+    <p class="status-line"><span class="status-note-label">Status.</span> {{ project.status_note }}</p>
+    {%- endif %}
+    {%- if project.see_also_initiative %}
+    {%- assign see_also = site.data.service.initiatives | where: "id", project.see_also_initiative | first %}
+    {%- if see_also %}
+    <p class="status-line">See also the Lab's <a href="{{ '/projects/' | relative_url }}#{{ see_also.id }}">{{ see_also.name | escape }}</a> initiative.</p>
+    {%- endif %}
+    {%- endif %}
+    {%- if project.relationship_note %}
+    <p class="status-line">{{ project.relationship_note }}</p>
     {%- endif %}
     {%- if project.investigations and project.investigations.size > 0 %}
-    <div class="investigations">
-      <h4 class="label">Investigations</h4>
+    <ul class="investigation-list">
       {%- for inv in project.investigations %}
-      <div class="ruled-item">
-        <h5>{{ inv.title }}</h5>
-        <p>{{ inv.description }}</p>
-      </div>
+      <li><strong>{{ inv.title }}.</strong> {{ inv.description }}</li>
       {%- endfor %}
-    </div>
+    </ul>
     {%- endif %}
     {%- if outputs.size > 0 %}
     <div class="outputs">

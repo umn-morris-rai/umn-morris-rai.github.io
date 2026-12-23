@@ -4,73 +4,55 @@ title: Projects
 permalink: /projects/
 description: Research projects of the UMN-Morris Responsible AI Lab, in its two research areas.
 ---
-{%- comment -%} Build each area's project list once (public projects, plus proposed ones in the private preview). {%- endcomment -%}
-{% include page-intro.html lead="The lab's research is organized into two areas, each led by one of the co-directors." %}
+{%- comment -%}
+  Projects page: the heading, then three sections with the same header (heading and "Led by …"):
+  Responsible AI in Education and Scholarship, Sustainable AI, and Service and Engagement.
+  Section anchors: #education, #sustainable, #service-engagement.
+{%- endcomment -%}
+{% include page-intro.html %}
 {%- assign service = site.data.service -%}
 {%- assign initiatives = service.initiatives | where: "publish", true %}
 
-<div class="wrap jump-wrap">
-  <nav class="jump-links project-index" aria-label="On this page">
-    <p class="jump-links-label" aria-hidden="true">On this page</p>
-    <ul class="project-index-areas">
-      {%- for area in site.data.research %}
-      {%- assign projects = area.projects | where: "publish", true -%}
-      {%- if site.preview_mode and site.preview.projects[area.id] -%}{%- assign projects = projects | concat: site.preview.projects[area.id] -%}{%- endif %}
-      <li>
-        <a class="jump-link jump-link-area" href="#{{ area.id }}"><span>{{ area.title }}</span>{% include icon.html name="chevron-down" %}</a>
-        {%- if projects.size > 0 %}
-        <ul class="project-index-projects">
-          {%- for project in projects %}
-          <li><a class="jump-link" href="#{{ project.id }}"><span>{{ project.name }}</span></a></li>
-          {%- endfor %}
-        </ul>
-        {%- endif %}
-      </li>
-      {%- endfor %}
-      {%- if initiatives.size > 0 %}
-      <li>
-        <a class="jump-link jump-link-area" href="#{{ service.id }}"><span>{{ service.title }}</span>{% include icon.html name="chevron-down" %}</a>
-        <ul class="project-index-projects">
-          {%- for initiative in initiatives %}
-          <li><a class="jump-link" href="#{{ initiative.id }}"><span>{{ initiative.name | escape }}</span></a></li>
-          {%- endfor %}
-        </ul>
-      </li>
-      {%- endif %}
-    </ul>
-  </nav>
-</div>
-
 {%- for area in site.data.research %}
 {%- assign projects = area.projects | where: "publish", true -%}
-{%- if site.preview_mode and site.preview.projects[area.id] -%}
-  {%- assign projects = projects | concat: site.preview.projects[area.id] -%}
-{%- endif %}
 <section class="section area-section" aria-labelledby="{{ area.id }}">
   <div class="wrap">
     {% include area-header.html area=area %}
     {%- if projects.size > 0 %}
     <div class="project-list">
       {%- for project in projects %}
-      {% include project-card.html project=project %}
+      {% include project-card.html project=project section_lead=area.lead %}
       {%- endfor %}
     </div>
+    {%- else %}
+    {%- if area.summary %}
+    <div class="card area-summary">
+      {% include review-flag.html text=area.provisional_note %}
+      {%- if area.question %}
+      <div class="project-question"><p class="label">Research question</p><p class="question">{{ area.question }}</p></div>
+      {%- endif %}
+      <div class="prose">{{ area.summary | markdownify }}</div>
+      {%- if area.links and area.links.size > 0 %}
+      <ul class="resource-links resource-links-row">
+        {%- for link in area.links %}
+        <li><a class="emphasis-link" href="{{ link.url }}">{{ link.label }}{% include icon.html name="chevron-right" %}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endif %}
+    </div>
+    {%- endif %}
     {%- endif %}
   </div>
 </section>
 {%- endfor %}
 
-{%- comment -%} Service and Engagement: after the research areas; not a research area, so no "Research area" label. {%- endcomment -%}
 {%- if initiatives.size > 0 %}
 <section class="section area-section" aria-labelledby="{{ service.id }}">
   <div class="wrap">
-    <div class="area-header">
-      <span class="gold-line gold-line-short" aria-hidden="true"></span>
-      <h2 id="{{ service.id }}" tabindex="-1">{{ service.title }}</h2>
-    </div>
+    {% include area-header.html area=service %}
     <div class="project-list">
       {%- for initiative in initiatives %}
-      {% include initiative-card.html initiative=initiative %}
+      {% include initiative-card.html initiative=initiative section_lead=service.lead %}
       {%- endfor %}
     </div>
   </div>

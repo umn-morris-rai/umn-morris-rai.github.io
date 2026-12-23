@@ -25,5 +25,5 @@
   <div class="teaser-figure" aria-hidden="true"></div>
   {%- endif %}
   <p class="teaser-summary">{{ project.home_summary | default: project.question }}</p>
-  {% include resource-links.html project=project compact=true %}
+  {% include resource-links.html project=project compact=true limit=1 %}
 </article>

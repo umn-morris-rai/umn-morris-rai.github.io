@@ -38,170 +38,168 @@
   description: Research on the impact of artificial intelligence on critical thinking and other learning outcomes, and on the responsible use of AI in scholarly inquiry.
   projects:
 
+    # Entries are kept short; project websites carry the detail.
     - id: glass-box
       publish: true
       name: Glass Box AI Tutor
       featured: true
-      descriptor: AI-assisted instruction
-      home_summary: Investigating how AI-assisted instruction affects independent reasoning, critical thinking, and other student learning outcomes.
-      people_summary: Investigating AI-assisted instruction, student intellectual agency, and learning outcomes.
       status: Active research
       lead_text: Led by Mark Collier
-      question_label: Research question
-      question: Under what conditions does AI-assisted instruction strengthen or undermine critical thinking and other student learning outcomes?
-      summary: His Glass Box AI Tutor project develops a pedagogy-first approach to educational AI centered on student intellectual agency, instructor pedagogical governance, and empirical accountability. It investigates how AI-assisted instruction affects independent reasoning, critical thinking, and other student learning outcomes.
+      question: When does AI assistance strengthen critical thinking, and when does it undermine it?
+      home_summary: An AI tutor designed to help students develop, defend, and revise their own ideas. We investigate when AI assistance strengthens critical thinking and when it undermines it.
       description: |
-        The Glass Box AI Tutor investigates how artificial intelligence can support learning while preserving students' responsibility for their own intellectual work.
-
-        The project takes a pedagogy-first approach to educational AI, emphasizing student intellectual agency, instructor pedagogical governance, and empirical accountability. Instructor-authored policies govern a structured tutoring process in which students develop their own responses, receive targeted feedback, and revise their reasoning.
-
-        The system is designed to make instructional interventions more inspectable and to support systematic investigation of their effects. Its broader research objective is to examine how different forms of AI-assisted instruction affect independent reasoning, critical thinking, and other student learning outcomes.
-
-        The project does not presuppose that AI assistance necessarily improves learning.
-      status_note: A functioning educational AI research prototype has been developed. Its educational effectiveness remains an empirical research question.
-      # Still from the recorded demonstration on the project website (frame at 1:50.4, cropped to the
-      # application screen, excluding the mouse pointer; synthetic data). Not a separate screenshot.
+        The Glass Box AI Tutor helps students develop, defend, and revise their own answers to philosophical questions. Instructors determine when assistance is offered, what kind of feedback students receive, and how much intellectual work remains their responsibility. The project investigates how these design decisions affect independent reasoning and critical thinking.
+      status_note: A working research application, developed beyond its initial prototype; its educational effectiveness remains an open research question.
       teaser:
         image: /assets/images/glass-box/gb-feedback
         width: 760
         height: 475
         position: top
+        caption: Demonstration with synthetic data.
         alt: "The tutor's feedback on a first response: it notes that the response does not yet address a counter-argument and asks the student to revise."
-        caption: Still from the recorded demonstration (synthetic data).
       figures:
         - image: /assets/images/glass-box/gb-feedback
           width: 760
           height: 475
           alt: "The Glass-Box AI Tutor's assignment screen. The question prompt asks the student to defend a position on whether some possible AIs could have the same moral rights as humans, and to address at least one counter-consideration. Below it, “Feedback 1 of 2: Revision available” says that the response gives a clear position and explains why consciousness and the capacity to suffer could matter for moral status, but does not yet address a counter-argument, and asks the student to identify a plausible objection and explain how they would respond. A Request Review button follows."
-          caption: "Targeted feedback: the tutor asks the student to supply and address a counter-argument, without supplying one. The student may revise, or request instructor review."
+          caption: "The tutor asks the student to address a counter-argument, without supplying one. Demonstration, synthetic data."
           label: Glass Box AI Tutor feedback screen
           large: /assets/images/glass-box/gb-feedback-large.jpg
           large_width: 1026
           large_height: 641
-      figures_note: Still from the recorded demonstration, which uses the application's interface with synthetic student responses and prepared feedback.
-      # The first approved link is the project website; the project's name on the People page links to it.
       links:
         - label: Project website
           url: https://mdcollier.github.io/glass-box-tutor-site/
           approved: true
         - label: Watch demonstration
           url: https://mdcollier.github.io/glass-box-tutor-site/demo.html
-          note: Approximately five minutes. Captioned recording of the application using synthetic student responses and prepared feedback.
+          note: About five minutes, captioned, with synthetic student responses.
           approved: true
 
     - id: reading-desk
       publish: true
       name: Modern Philosophy Reading Desk
       featured: true
-      descriptor: AI-assisted philosophical reading
-      home_summary: Investigating AI-assisted philosophical reading and interpretation while preserving textual accuracy, interpretive accountability, and independent judgment.
-      people_summary: An implemented instructional environment for studying the primary texts of modern philosophy, informed by the complementary computational and scholarly research of HumeBot.
       status: In development
       lead_text: Led by Mark Collier
-      question_label: Research question
       question: How can AI support philosophical reading and interpretation while preserving textual accuracy, interpretive accountability, and independent judgment?
-      summary: The Modern Philosophy Reading Desk is an implemented instructional environment for studying the primary texts of modern philosophy, informed by the complementary computational and scholarly research of HumeBot. It is designed to support students in annotating texts, reconstructing arguments, examining philosophical interpretations, and developing questions of their own, and it distinguishes textual accuracy from interpretive reliability and educational effectiveness.
+      home_summary: An environment for reading philosophical texts, reconstructing arguments, and exploring competing interpretations, with AI assistance that students can examine and challenge.
       description: |
-        The Modern Philosophy Reading Desk is an implemented instructional environment for studying the primary texts of modern philosophy. Informed by the complementary computational and scholarly research of HumeBot, it is designed to support students in annotating texts, reconstructing arguments, examining philosophical interpretations, and developing questions of their own.
-
-        Its approach to responsible AI is organized around four principles: student agency, transparency and accountability, contestability, and intellectual ownership.
-
-        AI-generated explanations are presented alongside their supporting textual evidence. The student is given an interpretation to examine, rather than simply an answer to accept.
-
-        The project distinguishes textual accuracy from interpretive reliability and educational effectiveness. Accurate citations do not guarantee sound philosophical interpretations, and reliable interpretations do not necessarily produce better learning outcomes.
-      status_note: "The Reading Desk, including its infrastructure for AI answering, has been implemented and tested as software; no student has yet used it. Mark Collier plans to introduce it in Spring 2027 in Philosophy 3151: History of Modern Philosophy, subject to University authorization. Live AI answering is not yet active: it awaits a University-approved AI model and service and the course instructor's acceptance, reading by reading. The interpretive reliability of AI explanations has not been established, and educational effectiveness remains an open question."
-      # Homepage image: the student's reading first (the private note screenshot, as on the Projects page).
+        The Modern Philosophy Reading Desk is a custom-built environment for reading the primary texts of modern philosophy. Students annotate passages, reconstruct arguments, and develop questions of their own. When they consult AI, each explanation appears beside the words it cites, so students can check the evidence and decide for themselves whether the interpretation holds. Informed by the research of HumeBot, the project treats accurate citation, sound interpretation, and better learning as three different things.
+      status_note: Implemented and tested as software but not yet used by students; Mark Collier plans to introduce it in Philosophy 3151 in Spring 2027, subject to University authorization. Its educational effectiveness has not yet been established.
       teaser:
         image: /assets/images/reading-desk/rd-reader-note
         width: 760
         height: 428
         position: top
+        caption: Development application, illustrative material.
         alt: "The Reading Desk's reader at a passage of Hume's Enquiry, with words selected and, beside them, a private note asking whether the missing shade of blue is a counterexample to Hume's copy principle."
-        caption: Development application, illustrative course and student material.
-      # Screenshots from the project website as published on 17 December 2026 (rd-note-ehu-2-8.jpg and
-      # rd-statement-evidence.png, resized). The student's reading comes first, then the AI explanation.
-      # image: path without extension; .webp and .jpg exist at 480 and 760 pixels wide.
       figures:
-        - image: /assets/images/reading-desk/rd-reader-note
-          width: 760
-          height: 428
-          alt: "The Reading Desk's reader at a passage of Hume's Enquiry, with the words “I believe there are few but will be of opinion that he can” selected, and a side panel with the reader's private note: “If someone could imagine a shade they had never seen, wouldn't that be a counterexample to Hume's copy principle?”"
-          caption: "Reading first: a private note on a passage of Hume's *Enquiry concerning Human Understanding*."
-          label: private note on a passage of Hume's Enquiry
-          large: /assets/images/reading-desk/rd-reader-note-large.jpg
-          large_width: 1400
-          large_height: 788
         - image: /assets/images/reading-desk/rd-explanation-evidence
           width: 760
           height: 375
           alt: "The Reading Desk showing a recorded HumeBot answer to a question about Hume's missing shade of blue, sentence by sentence. Beside its first sentence, the textual support from section II of Hume's Enquiry, with the notice: The cited words have been checked against the course text. You must decide whether they support this interpretation."
-          caption: "Then AI assistance: a HumeBot explanation beside the words of Hume it cites, for the reader to evaluate. A recorded research answer, not a live response."
+          caption: "An AI explanation beside the words of Hume it cites, for the reader to evaluate. A recorded research answer, not a live response."
           label: HumeBot explanation and its textual evidence
           large: /assets/images/reading-desk/rd-explanation-evidence-large.jpg
           large_width: 1400
           large_height: 691
-      figures_note: "Screenshots of the development application, from the project website: a demonstration course with illustrative student material, not classroom activity."
       links:
         - label: Project website
           url: https://mdcollier.github.io/humebot-site/
           approved: true
         - label: Watch demonstration
           url: https://mdcollier.github.io/humebot-site/demo.html#reading-desk-film
-          note: "Captioned film, 4 minutes 50 seconds: an illustrative student prepares for a class on Hume. Its HumeBot explanation is a recorded research answer, not a live response."
+          note: Captioned film, 4 minutes 50 seconds.
           approved: true
 
     - id: historical-libraries
       publish: true
       name: Historical Libraries
       featured: true
-      descriptor: AI-assisted discovery in intellectual history
-      home_summary: Pursuing discoveries in the history of philosophy while developing and evaluating responsible methods of AI-assisted scholarship.
-      people_summary: Pursuing discoveries in the history of philosophy while developing and evaluating AI-assisted methods of scholarship.
       status: Active research
       lead_text: Led by Mark Collier
-      question_label: Research question
       question: How can AI-assisted computational methods support historical discovery while maintaining evidential rigor and scholarly accountability?
-      summary: Historical Libraries investigates the intellectual environments of historical thinkers, including David Hume and the American Founders, through computational exploration of historical book collections. The project pursues substantive discoveries in intellectual history while developing and evaluating AI-assisted methods of philosophical and historical scholarship.
+      home_summary: Using artificial intelligence and historical scholarship to investigate the intellectual worlds of David Hume and the American Founders through the libraries of their time.
       description: |
-        Historical Libraries investigates the intellectual worlds of historical thinkers through historical book collections. Its two investigations concern David Hume and the Jesuit college at La Flèche, and the libraries and intellectual formation of the American Founders.
-
-        Combining historical scholarship, computational methods, and AI-directed inquiry, the project seeks to discover overlooked philosophical relationships while developing and evaluating methods of AI-assisted scholarly discovery.
-
-        A central distinction is between establishing that intellectual resources were potentially available to a historical thinker and demonstrating that those resources actually influenced that thinker's ideas. The project emphasizes source verification, historical provenance, interpretive uncertainty, and the difference between computational discovery and warranted scholarly conclusions.
-      status_note: Active research and methodological development. The Hume and La Flèche investigation is ongoing, while Libraries of the Founders is in preparation. Computational discoveries are evaluated against historical evidence before being treated as scholarly conclusions.
+        The books a thinker could have read reveal the intellectual world in which they worked. Historical Libraries reconstructs such collections and, combining historical scholarship, computational methods, and AI-directed inquiry, looks for philosophical relationships that scholarship has overlooked. One distinction governs the work: a text's being available to a thinker is not evidence that it influenced their ideas.
       investigations:
         - title: Hume and La Flèche
-          description: David Hume's intellectual environment during his French residence, including the historical library collections, philosophical and theological texts, and other intellectual resources potentially available to him. The investigation seeks to reconstruct aspects of this environment and to identify historically meaningful avenues for further scholarship.
+          description: The libraries and texts potentially available to David Hume during his residence in France.
         - title: Libraries of the Founders
-          description: Historical libraries, the Scottish Enlightenment, and the intellectual formation of the American Founders. The investigation examines historical collections and the intellectual resources potentially available to the Founders, with particular attention to possible relationships between Scottish Enlightenment thought and American political and philosophical ideas.
-      # Images and credits from the project website (Hume and La Flèche; Libraries of the Founders pages).
+          description: The collections available to the American Founders, with attention to the Scottish Enlightenment.
+      status_note: The Hume and La Flèche investigation is under way; Libraries of the Founders is in preparation.
       teaser:
         image: /assets/images/historical-libraries/la-fleche-boudan-1695
         width: 760
         height: 546
+        caption: "The Jesuit college at <span lang=\"fr\">La Flèche</span>, 1695."
         alt: "A hand-colored bird's-eye drawing of the Jesuit college at La Flèche in 1695: buildings around four courtyards with a church at the center, and walled gardens behind."
-        caption: "Louis Boudan, the Jesuit college at <span lang=\"fr\">La Flèche</span>, 1695 (public domain)."
       figures:
         - image: /assets/images/historical-libraries/la-fleche-boudan-1695
           width: 760
           height: 546
           alt: "A hand-colored bird's-eye drawing of the college: ranges of buildings around four courtyards with a church at the center, and behind them walled gardens and orchards laid out in squares. A numbered key in French runs down the right-hand side."
-          caption: "Hume and La Flèche: the Jesuit college at <span lang=\"fr\">La Flèche</span> in 1695, forty years before Hume's stay."
-          credit: "Louis Boudan, <cite lang=\"fr\">Veüe du Collège des Jésuites de La Flèche</cite>, 1695. <span lang=\"fr\">Bibliothèque nationale de France</span> (Gallica). Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vue_du_Coll%C3%A8ge_des_J%C3%A9suites_de_La_Fl%C3%A8che_(Boudan,_1695).jpg)."
-        - image: /assets/images/historical-libraries/jefferson-library
-          width: 760
-          height: 608
-          alt: "A curved wall of tall glass bookcases filled with leather-bound volumes, beneath a painted and gilded vaulted ceiling with a mural of allegorical figures."
-          caption: "Libraries of the Founders: Thomas Jefferson's library as reconstructed in an exhibition at the Library of Congress."
-          credit: "Photograph: Smash the Iron Cage, 2015, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Thomas_Jefferson%27s_Library-2.jpg); resized."
-      figures_note: Images from the project website.
+          caption: "The Jesuit college at <span lang=\"fr\">La Flèche</span> in 1695, forty years before Hume's stay."
+          credit: "Louis Boudan. <span lang=\"fr\">Bibliothèque nationale de France</span>. Public domain, via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vue_du_Coll%C3%A8ge_des_J%C3%A9suites_de_La_Fl%C3%A8che_(Boudan,_1695).jpg)."
       links:
         - label: Project website
           url: https://mdcollier.github.io/historical-libraries/
+          approved: true
+
+    - id: responsible-ai-at-the-u
+      publish: true
+      name: Responsible AI at the U
+      subtitle: Teaching, Learning and University Service with Google Workspace
+      featured: true
+      status: In development
+      lead_text: Led by Mark Collier, <span class="nowrap">UMN-Morris</span> Responsible AI Lab
+      # The initiative has its own website; the card and entry link straight to it.
+      question: What can we build with AI notebooks?
+      home_summary: Investigating how faculty can configure AI notebooks to support teaching, learning, and university service.
+      description: |
+        We investigate how faculty can configure AI notebooks with carefully selected sources and instructions to support teaching, learning, and university service. We also explore whether connections to other applications can extend their capabilities. Our two research projects are Introduction to Philosophy and AI Notebooks for Campus Governance.
+      status_note: "Exploratory testing of AI notebooks for reading Plato’s <cite>Euthyphro</cite> has begun, using simulated student requests. Three curated notebooks support <cite>Examining Our Future</cite>. Educational effectiveness and the reliability of AI assistance remain open questions."
+      # Neutral cross-reference: no organizational relationship is asserted.
+      see_also_initiative: campus-governance
+      relationship_note: "Responsible AI at the U is a research initiative of the <span class=\"nowrap\">UMN-Morris</span> Responsible AI Lab. It does not represent official positions of the University of Minnesota and is not affiliated with, sponsored by, or endorsed by Google."
+      # The letter-tile identity (C2.1). The heading beside it already names the project, so the image is
+      # decorative for screen readers (empty alt) and carries no caption.
+      teaser:
+        image: /assets/images/responsible-ai-at-the-u/c2-card.svg
+        width: 1600
+        height: 1000
+        alt: ""
+      figures:
+        - image: /assets/images/responsible-ai-at-the-u/c2-card.svg
+          width: 1600
+          height: 1000
+          alt: ""
+      links:
+        - label: Project website
+          url: https://mdcollier.github.io/responsible-ai-at-the-u/
           approved: true
 
 - id: sustainable
   title: Sustainable AI
   lead: Wenkai Guan
   description: Research on the environmental impact of artificial intelligence, energy-efficient computing, and the sustainable operation of AI infrastructure.
+  # Provisional wording drawn from public University, NSF and Institute on the Environment records. These are
+  # Wenkai Guan's own research projects, not Lab projects. Not for publication until he has reviewed and
+  # approved the wording.
+  provisional_note: "Provisional wording from public University, NSF and Institute on the Environment records, awaiting Wenkai Guan's review."
+  feature:
+    text: "Wenkai Guan studies the environmental costs of artificial intelligence: the energy, carbon and water that AI systems require. He leads a National Science Foundation project on sustainable generative AI and an Institute on the Environment project on the water use of AI data centers."
+  summary: |
+    Wenkai Guan's research examines the environmental costs of artificial intelligence, from the energy and carbon of computing hardware to the water used by AI data centers. He currently leads two externally reviewed projects:
+
+    - **A Foundational Framework for Sustainable Generative AI Agents** (National Science Foundation, 2026–2028): methods for modeling and reducing the environmental impact of generative AI systems.
+    - **AI's Hidden Thirst** (University of Minnesota Institute on the Environment, 2026–2028): a decision-support tool for the water use of AI data centers, developed with the Freshwater Society.
+  links:
+    - label: NSF award
+      url: https://www.nsf.gov/awardsearch/showAward?AWD_ID=2553490
+    - label: AI's Hidden Thirst
+      url: https://environment.umn.edu/research/projects/ais-hidden-thirst
+    - label: About Wenkai Guan
+      url: /people/#guan
   projects: []

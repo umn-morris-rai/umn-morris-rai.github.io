@@ -2,41 +2,26 @@
 layout: default
 title: Home
 ---
+{%- comment -%}
+  Homepage: the tagline and mission; the four research projects in a 2 x 2 grid of cards; Sustainable AI;
+  Service and Engagement; the Morris and University context in one column; the students' invitation last,
+  before the footer. News appears on the News page only.
+{%- endcomment -%}
 {%- assign lab = site.data.lab -%}
-<div class="hero wrap">
+<div class="hero hero-compact wrap">
   <span class="gold-line" aria-hidden="true"></span>
   <div class="hero-columns">
     <h1>{{ site.tagline }}</h1>
     <div class="hero-text">
       <p class="hero-mission">{{ lab.mission }}</p>
-      <ul class="hero-links">
-        <li>{% include emphasis-link.html url="/projects/" text="Explore our research" %}</li>
-        <li>{% include emphasis-link.html url="/people/" text="Meet the co-directors" %}</li>
-      </ul>
     </div>
   </div>
 </div>
 
-<section class="section" aria-labelledby="research-areas">
-  <div class="wrap">
-    <h2 id="research-areas">Research areas</h2>
-    <div class="card-grid">
-      {%- for area in site.data.research %}
-      {%- assign link = "/projects/#" | append: area.id %}
-      {% include research-card.html id=area.id title=area.title lead=area.lead text=area.description link=link link_text="Research in this area" %}
-      {%- endfor %}
-    </div>
-  </div>
-</section>
-
-{%- comment -%}
-  Selected research projects: projects with featured: true, grouped under their research area so
-  that the section never presents one area's projects as the lab's whole program.
-{%- endcomment %}
-<section class="section section-tight" aria-labelledby="selected-projects">
+<section class="section" aria-labelledby="selected-projects">
   <div class="wrap">
     <div class="section-heading">
-      <h2 id="selected-projects">Selected research projects</h2>
+      <h2 id="selected-projects">Research projects</h2>
       {% include emphasis-link.html url="/projects/" text="All projects" %}
     </div>
     {%- for area in site.data.research %}
@@ -44,7 +29,7 @@ title: Home
     {%- if featured.size > 0 %}
     <div class="teaser-group">
       <p class="eyebrow">{{ area.title }} <span class="eyebrow-sep" aria-hidden="true">·</span> Led by {{ area.lead }}</p>
-      <div class="teaser-grid">
+      <div class="teaser-grid teaser-grid-2">
         {%- for project in featured %}
         {% include project-teaser.html project=project %}
         {%- endfor %}
@@ -55,11 +40,23 @@ title: Home
   </div>
 </section>
 
-{%- comment -%} Service and Engagement: a compact section, shown only when an initiative is published. {%- endcomment -%}
+{%- assign sustainable = site.data.research | where: "id", "sustainable" | first -%}
+<section class="section section-tight" aria-labelledby="sustainable-feature">
+  <div class="wrap">
+    <div class="feature-card">
+      <h2 id="sustainable-feature">{{ sustainable.title }}</h2>
+      <p class="meta-line">Led by {{ sustainable.lead }}</p>
+      <p class="feature-summary">{{ sustainable.feature.text | default: sustainable.description }}</p>
+      {% include emphasis-link.html url="/projects/#sustainable" text="Sustainable AI research" %}
+      {% include review-flag.html text=sustainable.provisional_note %}
+    </div>
+  </div>
+</section>
+
 {%- assign service = site.data.service -%}
 {%- assign initiatives = service.initiatives | where: "publish", true -%}
 {%- if initiatives.size > 0 %}
-<section class="section" aria-labelledby="{{ service.id }}">
+<section class="section section-tight" aria-labelledby="{{ service.id }}">
   <div class="wrap">
     <h2 id="{{ service.id }}">{{ service.title }}</h2>
     <div class="project-list">
@@ -71,28 +68,21 @@ title: Home
 </section>
 {%- endif %}
 
-<section class="section band" aria-labelledby="at-morris">
+<section class="section section-tight" aria-labelledby="at-morris">
   <div class="wrap">
-    <h2 id="at-morris">{{ lab.at_morris_heading }}</h2>
-    <div class="text-column">{{ lab.at_morris | markdownify }}</div>
+    <div class="morris-context">
+      <h2 id="at-morris">{{ lab.at_morris_heading }}</h2>
+      <div class="text-column">{{ lab.at_morris | markdownify }}</div>
+    </div>
   </div>
 </section>
 
-<div class="section section-last">
-  <div class="wrap news-and-callout">
-    <section class="home-news" aria-labelledby="news">
-      <h2 id="news">News</h2>
-      <ul class="news-list news-list-compact">
-        {%- for post in site.posts limit: 3 %}
-        {% include news-entry.html post=post heading="h3" %}
-        {%- endfor %}
-      </ul>
-      {% include emphasis-link.html url="/news/" text="All news" %}
-    </section>
-    <section class="callout" aria-labelledby="students-callout">
+<section class="section section-last" aria-labelledby="students-callout">
+  <div class="wrap">
+    <div class="callout callout-wide">
       <h2 class="callout-title" id="students-callout">{{ lab.students_callout.title }}</h2>
       <p>{{ lab.students_callout.text }}</p>
       {% include emphasis-link.html url=lab.students_callout.link text=lab.students_callout.link_text %}
-    </section>
+    </div>
   </div>
-</div>
+</section>

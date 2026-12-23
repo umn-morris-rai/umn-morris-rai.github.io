@@ -1,8 +1,14 @@
-{%- comment -%} Research area header (Figma: Research Area Header). Parameter: area. {%- endcomment -%}
+{%- comment -%}
+  Section header on the Projects page. Parameter: area, a research area from _data/research.yml or the
+  Service and Engagement section from _data/service.yml. The same heading, leadership line and spacing for
+  all three sections; the description appears where one exists.
+{%- endcomment -%}
 <div class="area-header">
-  <span class="gold-line gold-line-short" aria-hidden="true"></span>
-  <p class="eyebrow">Research area</p>
   <h2 id="{{ include.area.id }}" tabindex="-1">{{ include.area.title }}</h2>
+  {%- if include.area.lead %}
   <p class="meta-line">Led by {{ include.area.lead }}</p>
+  {%- endif %}
+  {%- if include.area.description %}
   <p class="area-description">{{ include.area.description }}</p>
+  {%- endif %}
 </div>

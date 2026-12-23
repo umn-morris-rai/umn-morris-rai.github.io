@@ -4,12 +4,10 @@ title: Get involved
 permalink: /join/
 description: How students and colleagues can get involved in the UMN-Morris Responsible AI Lab.
 ---
+{%- comment -%} Get involved: for prospective student researchers first; wording in _data/get_involved.yml. {%- endcomment -%}
 {%- assign gi = site.data.get_involved -%}
 {%- assign directors = site.data.people | where: "group", "co-director" | where: "publish", true -%}
 {% include page-intro.html lead=gi.lead %}
-{%- if site.preview_mode %}
-<div class="wrap flag-wrap">{% include review-flag.html text=site.preview.flags.get_involved %}</div>
-{%- endif %}
 
 <section class="section" aria-labelledby="questions">
   <div class="wrap">
@@ -23,6 +21,20 @@ description: How students and colleagues can get involved in the UMN-Morris Resp
       {%- endfor %}
     </div>
     <p class="text-column">{{ gi.kinds_of_work }}</p>
+  </div>
+</section>
+
+<section class="section band" aria-labelledby="open-now">
+  <div class="wrap">
+    <h2 id="open-now">{{ gi.current_heading }}</h2>
+    {%- for item in gi.current %}
+    <div class="service-item">
+      <h3>{{ item.name }}</h3>
+      <p>{{ item.text }}</p>
+      <p><a class="emphasis-link" href="{{ item.url }}">{{ item.link_text }}<span class="visually-hidden">: {{ item.name }}</span>{% include icon.html name="chevron-right" %}</a></p>
+    </div>
+    {%- endfor %}
+    <p class="text-column">{{ gi.other_opportunities }}</p>
   </div>
 </section>
 
@@ -42,7 +54,7 @@ description: How students and colleagues can get involved in the UMN-Morris Resp
   </div>
 </section>
 
-<section class="section band" aria-labelledby="collaborators">
+<section class="section section-last" aria-labelledby="collaborators">
   <div class="wrap">
     <h2 id="collaborators">{{ gi.collaborators_heading }}</h2>
     <p class="text-column">{{ gi.collaborators }}</p>

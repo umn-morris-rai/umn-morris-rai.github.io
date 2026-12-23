@@ -19,6 +19,8 @@
   name: Mark Collier
   title: Professor of Philosophy
   role: Co-director
+  # Shown on the People page only. Elsewhere: role.
+  people_role: Founder and Co-Director
   area: education
   area_description: false
   # profile_email appears on the People page only; email would also appear on Get involved.
@@ -29,39 +31,41 @@
     - David Hume and early modern philosophy
   bio: |
     Mark Collier is Professor of Philosophy at the University of Minnesota Morris, with a Ph.D. in Cognitive Science and Philosophy. His work explores how artificial intelligence can extend human intellectual capabilities while preserving independent judgment, intellectual rigor, and accountability to evidence.
-  # The groups describe the primary purpose of each of Mark's activities; they do not change the
-  # lab's research areas or how projects are classified elsewhere on the site.
-  program_groups:
-    - heading: Research
-      items:
-        - project: glass-box
-          text: Investigating the effects of AI-assisted instruction on critical thinking, independent reasoning, and other student learning outcomes.
-        - project: historical-libraries
-          text: Pursuing discoveries in the history of philosophy while developing and evaluating responsible methods of AI-assisted scholarship.
-    - heading: Teaching
-      items:
-        - project: reading-desk
-          text: Developing an AI-assisted learning environment that supports engagement with primary philosophical texts, independent interpretation, and student-directed inquiry.
-    - heading: Service
-      items:
-        - initiative: campus-governance
-          text: Creating undergraduate research opportunities that combine responsible AI-assisted inquiry, comparative institutional studies, and experimental software development in service of the academic community.
+  # One compact list of projects; each links to its Projects entry.
+  projects:
+    - project: glass-box
+    - project: reading-desk
+    - project: historical-libraries
+    - project: responsible-ai-at-the-u
+    - initiative: campus-governance
   links:
     - label: Morris directory profile
       url: https://morris.umn.edu/directory/mark-collier
 
-# Wenkai Guan: verified facts only (from the Morris directory). His research interests and
-# biography will be added here once he has approved or written them.
+# Wenkai Guan: provisional profile drawn only from public University, NSF and Institute on the Environment
+# records. Not for publication until he has reviewed and approved it.
 - id: guan
   publish: true
   group: co-director
   name: Wenkai Guan
   title: Assistant Professor of Computer Science
   role: Co-director
+  people_role: Co-Director
   area: sustainable
+  area_description: false
+  provisional_note: "Provisional profile from public University and NSF records, awaiting Wenkai Guan's review."
+  interests:
+    - Sustainable AI
+    - Environmental sustainability in computing systems
+    - Energy-efficient system-on-chip design
+    - Machine learning for datacenter optimization
+  bio: |
+    Wenkai Guan is Assistant Professor of Computer Science at the University of Minnesota Morris, with a Ph.D. from Marquette University. His research is at the intersection of generative AI and environmental sustainability, including the energy, carbon and water costs of AI data centers.
   links:
     - label: Morris directory profile
       url: https://morris.umn.edu/directory/wenkai-guan
+    - label: Institute on the Environment profile
+      url: https://environment.umn.edu/experts/wenkai-guan
 
 # Student researchers and collaborators: copy this pattern, remove the leading "# ",
 # and set publish: true only with the person's agreement.
