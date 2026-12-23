@@ -2,7 +2,7 @@
 
 The source of https://umn-morris-rai.github.io. GitHub Pages builds the site from the `main` branch with Jekyll. There is no database, no tracking and no build tool to install; the only script is a small menu toggle.
 
-**Before anything is published, both co-directors review it.** Publishing happens when a change reaches `main`.
+Each co-director is responsible for the accuracy of the research content associated with their projects. Routine editorial and factual corrections may be made independently. Substantive changes affecting shared Lab content, institutional commitments, or the direction of the Lab are subject to consultation between the co-directors. Publishing happens when a change reaches `main`.
 
 ## Where things are
 
